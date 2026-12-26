@@ -1116,17 +1116,18 @@ body {
 }
 
 .reader-layout {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 36px;
-  padding: 28px 24px 72px;
+  display: grid;
+  grid-template-columns: 1fr 210mm 1fr;
+  align-items: start;
+  padding: 28px 16px 72px;
 }
 
-/* Левое динамическое оглавление на десктопе */
+/* Левое динамическое оглавление на десктопе (страница строго по центру экрана) */
 .toc-sidebar {
-  width: 224px;
-  flex-shrink: 0;
+  grid-column: 1;
+  justify-self: end;
+  width: 204px;
+  margin-right: 28px;
   position: sticky;
   top: 28px;
   font-family: "PT Sans", -apple-system, sans-serif;
@@ -1225,13 +1226,13 @@ body {
 
 .toc-tg:hover { color: var(--ink); }
 
-/* Колонка полос журнала (на десктопе строго A4 210mm) */
+/* Колонка полос журнала (на десктопе строго A4 210mm по центру) */
 .sheets {
+  grid-column: 2;
   display: flex;
   flex-direction: column;
   gap: 28px;
   width: 210mm;
-  flex-shrink: 0;
 }
 
 .sheet {
@@ -1275,13 +1276,15 @@ body {
   display: none;
 }
 
-/* На средних экранах (< 1160px) прячем боковую панель и включаем нижнюю плашку */
-@media (max-width: 1159px) {
+/* На экранах < 1280px прячем боковую панель и включаем нижнюю плашку, чтобы страница всегда оставалась по центру */
+@media (max-width: 1279px) {
   .toc-sidebar {
     display: none;
   }
 
   .reader-layout {
+    display: flex;
+    justify-content: center;
     padding: 20px 16px 84px;
   }
 
