@@ -1,0 +1,2811 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JOURNAL.md № 01 — Лицензия без Anthropic</title>
+  <meta name="description" content="После запрета обучать модели с помощью Claude разработчики выпустили MITNC-1.0 — «MIT для всех, кроме Anthropic»">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=PT+Mono&family=PT+Sans:ital,wght@0,400;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+.sheet-p02 .page { width: 210mm;
+    height: 297mm;
+    padding: 11mm 14mm 10mm 14mm;
+    display: grid;
+    grid-template-rows: 7mm 1fr 7mm;
+    row-gap: 4.5mm;
+    overflow: hidden;
+    background: #faf8f4; }
+.sheet-p02 .running-head { display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.4pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #706b62; }
+.sheet-p02 .running-head .section-name { color: #161615;
+    font-weight: 700; }
+.sheet-p02 .content-area { display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden; }
+.sheet-p02 .page-head { margin-bottom: 4.5mm;
+    flex-shrink: 0; }
+.sheet-p02 .page-head h1 { margin: 0;
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 25pt;
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #121211; }
+.sheet-p02 .mosaic-grid { flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 6.5mm;
+    row-gap: 8mm;
+    align-content: start;
+    align-items: start;
+    min-height: 0; }
+.sheet-p02 .span-2 { grid-column: span 2; }
+.sheet-p02 .story { display: flex;
+    flex-direction: column; }
+.sheet-p02 .story h2 { margin: 0 0 2mm;
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 12.8pt;
+    line-height: 1.14;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #121211; }
+.sheet-p02 .story.lead h2 { font-size: 16.5pt;
+    line-height: 1.1;
+    margin-bottom: 2.6mm;
+    letter-spacing: -0.015em; }
+.sheet-p02 .lead-body { display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 6.5mm; }
+.sheet-p02 .lead-col { display: flex;
+    flex-direction: column; }
+.sheet-p02 .story p { margin: 0;
+    font-size: 9.2pt;
+    line-height: 1.42;
+    color: #1c1b19;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+    text-indent: 4.2mm; }
+.sheet-p02 .story h2 + p, .sheet-p02 .story .stat-block + p, .sheet-p02 .story .lead-body p, .sheet-p02 .story p.no-indent { text-indent: 0; }
+.sheet-p02 .story .src { margin-top: 2mm;
+    font-family: "PT Mono", Menlo, monospace;
+    font-size: 6.9pt;
+    color: #7c766c; }
+.sheet-p02 .story .src a { color: inherit;
+    text-decoration: none; }
+.sheet-p02 .brand-mark-wrap { margin: 0 0 2.4mm;
+    height: 13mm;
+    display: flex;
+    align-items: center;
+    gap: 3.2mm;
+    padding: 0.3mm 0; }
+.sheet-p02 .brand-mark-wrap { margin: 0 0 2.6mm;
+    height: 15mm;
+    display: flex;
+    align-items: center;
+    justify-content: center; }
+.sheet-p02 .brand-mark-wrap.compact { height: 12mm;
+    margin-bottom: 2.4mm;
+    justify-content: flex-start; }
+.sheet-p02 .brand-mark-name { font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 15pt;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: #161615; }
+.sheet-p02 .stat-block { margin: 1mm 0 2.8mm;
+    display: flex;
+    align-items: baseline;
+    gap: 2.5mm; }
+.sheet-p02 .stat-num { font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 22.5pt;
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    color: #121211;
+    white-space: nowrap; }
+.sheet-p02 .stat-caption { font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.8pt;
+    line-height: 1.26;
+    color: #5b564e; }
+.sheet-p02 .mono { font-family: "PT Mono", Menlo, monospace;
+    font-size: 8.2pt;
+    letter-spacing: -0.02em; }
+.sheet-p02 .running-foot { display: flex;
+    justify-content: flex-end;
+    align-items: flex-end; }
+.sheet-p02 .running-foot .folio { font-family: "PT Serif", Georgia, serif;
+    font-weight: 700;
+    font-size: 9.5pt;
+    line-height: 1;
+    color: #121211; }
+.sheet-p03 .page { width: 210mm;
+    height: 297mm;
+    padding: 11mm 14mm 10mm 14mm;
+    display: grid;
+    grid-template-rows: 7mm 1fr 7mm;
+    row-gap: 4.5mm;
+    overflow: hidden;
+    background: #faf8f4; }
+.sheet-p03 .running-head { display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.4pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #706b62; }
+.sheet-p03 .running-head .section-name { color: #161615;
+    font-weight: 700; }
+.sheet-p03 .content-area { display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden; }
+.sheet-p03 .page-head { margin-bottom: 6mm;
+    flex-shrink: 0; }
+.sheet-p03 .page-head h1 { margin: 0;
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 25pt;
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #121211; }
+.sheet-p03 .mosaic-grid { flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 6.5mm;
+    row-gap: 10mm;
+    align-content: space-between;
+    align-items: start;
+    min-height: 0; }
+.sheet-p03 .span-2 { grid-column: span 2; }
+.sheet-p03 .story { display: flex;
+    flex-direction: column; }
+.sheet-p03 .story-split { display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 6.5mm;
+    align-items: center; }
+.sheet-p03 .story-split-text { display: flex;
+    flex-direction: column; }
+.sheet-p03 .story h2 { margin: 0 0 2.4mm;
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 13pt;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #121211; }
+.sheet-p03 .story.lead h2 { font-size: 16.5pt;
+    line-height: 1.12;
+    margin-bottom: 3mm;
+    letter-spacing: -0.015em; }
+.sheet-p03 .story p { margin: 0;
+    font-size: 9.4pt;
+    line-height: 1.44;
+    color: #1c1b19;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+    text-indent: 4.2mm; }
+.sheet-p03 .story h2 + p, .sheet-p03 .story .stat-block + p, .sheet-p03 .story p.no-indent { text-indent: 0; }
+.sheet-p03 .story .src { margin-top: 2.4mm;
+    font-family: "PT Mono", Menlo, monospace;
+    font-size: 6.9pt;
+    color: #7c766c; }
+.sheet-p03 .story .src a { color: inherit;
+    text-decoration: none; }
+.sheet-p03 .brand-mark-wrap { margin: 0 0 2.8mm;
+    height: 14mm;
+    display: flex;
+    align-items: center;
+    gap: 3.4mm;
+    padding: 0.3mm 0; }
+.sheet-p03 .brand-mark-name { font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 15pt;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: #161615; }
+.sheet-p03 .cutout-wrap { display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; }
+.sheet-p03 .cutout-wrap img { display: block;
+    width: 100%;
+    max-height: 48mm;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    filter: brightness(1.04) contrast(1.05); }
+.sheet-p03 .gopher-wrap { margin: 0 0 2.6mm;
+    height: 18mm;
+    display: flex;
+    justify-content: center;
+    align-items: center; }
+.sheet-p03 .gopher-wrap img { display: block;
+    max-height: 20mm;
+    width: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    filter: brightness(1.04) contrast(1.05); }
+.sheet-p03 .stat-block { margin: 0.6mm 0 2.8mm;
+    display: flex;
+    align-items: baseline;
+    gap: 2.5mm; }
+.sheet-p03 .stat-num { font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 21pt;
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    color: #121211;
+    white-space: nowrap; }
+.sheet-p03 .stat-caption { font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.7pt;
+    line-height: 1.26;
+    color: #5b564e; }
+.sheet-p03 .data-rows { margin: 3mm 0 0;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 8.2pt;
+    line-height: 1.38;
+    color: #4b4740; }
+.sheet-p03 .data-row { display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.7mm 0; }
+.sheet-p03 .data-row strong { font-weight: 700;
+    color: #121211;
+    white-space: nowrap;
+    margin-left: 2mm; }
+.sheet-p03 .mono { font-family: "PT Mono", Menlo, monospace;
+    font-size: 8.2pt;
+    letter-spacing: -0.02em; }
+.sheet-p03 .running-foot { display: flex;
+    justify-content: flex-end;
+    align-items: flex-end; }
+.sheet-p03 .running-foot .folio { font-family: "PT Serif", Georgia, serif;
+    font-weight: 700;
+    font-size: 9.5pt;
+    line-height: 1;
+    color: #121211; }
+.sheet-p04 .page { width: 210mm;
+    height: 297mm;
+    padding: 11mm 14mm 10mm 14mm;
+    display: grid;
+    grid-template-rows: 7mm 1fr 7mm;
+    row-gap: 4.5mm;
+    overflow: hidden;
+    background: #faf8f4; }
+.sheet-p04 .running-head { display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.4pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #706b62; }
+.sheet-p04 .running-head .section-name { color: #161615;
+    font-weight: 700; }
+.sheet-p04 .content-area { display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden; }
+.sheet-p04 .article-head { margin-bottom: 6.5mm; }
+.sheet-p04 .article-head h1 { margin: 0 0 3mm;
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 25.5pt;
+    line-height: 1.06;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #121211;
+    max-width: 174mm; }
+.sheet-p04 .article-head .deck { margin: 0;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 10.4pt;
+    line-height: 1.39;
+    font-weight: 400;
+    color: #3d3b36;
+    max-width: 174mm; }
+.sheet-p04 .grid-3 { display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 6mm; }
+.sheet-p04 .top-band { margin-bottom: 7mm;
+    align-items: stretch; }
+.sheet-p04 .bottom-band { align-items: start;
+    min-height: 0; }
+.sheet-p04 .col { display: flex;
+    flex-direction: column;
+    min-height: 0; }
+.sheet-p04 .body-text p { margin: 0;
+    font-size: 9.2pt;
+    line-height: 1.45;
+    color: #1c1b19;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+    text-indent: 4.5mm; }
+.sheet-p04 .body-text p:first-child, .sheet-p04 .body-text h2 + p { text-indent: 0; }
+.sheet-p04 h2.subhead { margin: 0 0 2.4mm;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 8.4pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #121211; }
+.sheet-p04 .photo-col { margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0; }
+.sheet-p04 .photo-frame { width: 100%;
+    height: 66mm;
+    overflow: hidden;
+    background: #ebe6dc; }
+.sheet-p04 .photo-frame img { width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+    border: 0;
+    border-radius: 0; }
+.sheet-p04 .graphic-col { margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0; }
+.sheet-p04 .graphic-title { margin: 0 0 2.6mm;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 9.2pt;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #121211; }
+.sheet-p04 .graphic-svg-wrap { flex: 1;
+    display: flex;
+    align-items: center;
+    min-height: 0; }
+.sheet-p04 .graphic-svg-wrap svg { width: 100%;
+    height: auto;
+    display: block; }
+.sheet-p04 .caption-src, .sheet-p04 .graphic-src { margin-top: auto;
+    padding-top: 2mm;
+    font-family: "PT Mono", Menlo, monospace;
+    font-size: 6.4pt;
+    line-height: 1.38;
+    color: #7c766c;
+    text-align: left; }
+.sheet-p04 .caption-src a, .sheet-p04 .graphic-src a, .sheet-p04 .article-sources a { color: inherit;
+    text-decoration: none; }
+.sheet-p04 .checklist { margin-top: 5.5mm; }
+.sheet-p04 .checklist-title { margin: 0 0 2.6mm;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.6pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #121211; }
+.sheet-p04 .check-item { display: grid;
+    grid-template-columns: 5.2mm 1fr;
+    column-gap: 1.6mm;
+    margin-bottom: 2.6mm;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 8.1pt;
+    line-height: 1.37;
+    color: #2c2a26;
+    text-align: left; }
+.sheet-p04 .check-item:last-child { margin-bottom: 0; }
+.sheet-p04 .check-num { font-family: "PT Serif", Georgia, serif;
+    font-weight: 700;
+    font-size: 8.6pt;
+    color: #5b564e;
+    line-height: 1.28; }
+.sheet-p04 .check-item strong { color: #121211; }
+.sheet-p04 .article-sources { margin-top: auto;
+    padding-top: 4mm;
+    font-family: "PT Mono", Menlo, monospace;
+    font-size: 6.5pt;
+    line-height: 1.48;
+    color: #7c766c;
+    text-align: left; }
+.sheet-p04 .running-foot { display: flex;
+    justify-content: flex-end;
+    align-items: flex-end; }
+.sheet-p04 .running-foot .folio { font-family: "PT Serif", Georgia, serif;
+    font-weight: 700;
+    font-size: 9.5pt;
+    line-height: 1;
+    color: #121211; }
+.sheet-p05 .page { width: 210mm;
+    height: 297mm;
+    padding: 11mm 14mm 10mm 14mm;
+    display: grid;
+    grid-template-rows: 7mm 1fr 7mm;
+    row-gap: 4.5mm;
+    overflow: hidden;
+    background: #faf8f4; }
+.sheet-p05 .running-head { display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.4pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #706b62; }
+.sheet-p05 .running-head .section-name { color: #161615;
+    font-weight: 700; }
+.sheet-p05 .content-area { display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden; }
+.sheet-p05 .page-head { margin-bottom: 6mm;
+    flex-shrink: 0; }
+.sheet-p05 .page-head h1 { margin: 0;
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 25pt;
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #121211; }
+.sheet-p05 .mosaic-grid { flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 6.5mm;
+    row-gap: 13mm;
+    align-content: start;
+    align-items: start;
+    min-height: 0; }
+.sheet-p05 .span-2 { grid-column: span 2; }
+.sheet-p05 .story { display: flex;
+    flex-direction: column; }
+.sheet-p05 .story h2 { margin: 0 0 2.4mm;
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 13pt;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #121211; }
+.sheet-p05 .story.lead h2 { font-size: 16.5pt;
+    line-height: 1.12;
+    margin-bottom: 3mm;
+    letter-spacing: -0.015em; }
+.sheet-p05 .lead-body { display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 6.5mm;
+    align-items: start; }
+.sheet-p05 .lead-col { display: flex;
+    flex-direction: column; }
+.sheet-p05 .story p { margin: 0;
+    font-size: 9.3pt;
+    line-height: 1.43;
+    color: #1c1b19;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+    text-indent: 4.2mm; }
+.sheet-p05 .story h2 + p, .sheet-p05 .story .stat-block + p, .sheet-p05 .story .lead-body p, .sheet-p05 .story .cutout-wrap + p, .sheet-p05 .story p.no-indent { text-indent: 0; }
+.sheet-p05 .story .src { margin-top: 2.3mm;
+    font-family: "PT Mono", Menlo, monospace;
+    font-size: 6.9pt;
+    color: #7c766c; }
+.sheet-p05 .story .src a { color: inherit;
+    text-decoration: none; }
+.sheet-p05 .brand-mark-wrap { margin: 0 0 2.8mm;
+    height: 15mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3mm 0; }
+.sheet-p05 .cutout-wrap { margin: 0 0 2.6mm;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; }
+.sheet-p05 .cutout-wrap img { display: block;
+    width: 100%;
+    max-height: 36mm;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    filter: brightness(1.04) contrast(1.05); }
+.sheet-p05 .stat-block { margin: 0.6mm 0 2.8mm;
+    display: flex;
+    align-items: baseline;
+    gap: 2.5mm; }
+.sheet-p05 .stat-num { font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 22pt;
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    color: #121211;
+    white-space: nowrap; }
+.sheet-p05 .stat-caption { font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.7pt;
+    line-height: 1.26;
+    color: #5b564e; }
+.sheet-p05 .mono { font-family: "PT Mono", Menlo, monospace;
+    font-size: 8.2pt;
+    letter-spacing: -0.02em; }
+.sheet-p05 .running-foot { display: flex;
+    justify-content: flex-end;
+    align-items: flex-end; }
+.sheet-p05 .running-foot .folio { font-family: "PT Serif", Georgia, serif;
+    font-weight: 700;
+    font-size: 9.5pt;
+    line-height: 1;
+    color: #121211; }
+.sheet-p06 .page { width: 210mm;
+    height: 297mm;
+    padding: 11mm 14mm 10mm 14mm;
+    display: grid;
+    grid-template-rows: 7mm 1fr 7mm;
+    row-gap: 4.5mm;
+    overflow: hidden;
+    background: #faf8f4; }
+.sheet-p06 .running-head { display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.4pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #706b62; }
+.sheet-p06 .running-head .section-name { color: #161615;
+    font-weight: 700; }
+.sheet-p06 .content-area { display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden; }
+.sheet-p06 .article-head { margin-bottom: 3.8mm;
+    flex-shrink: 0; }
+.sheet-p06 .article-head h1 { margin: 0 0 2.2mm;
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 23.5pt;
+    line-height: 1.06;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #121211;
+    max-width: 178mm; }
+.sheet-p06 .article-head .deck { margin: 0;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.34;
+    color: #3d3b36;
+    max-width: 182mm; }
+.sheet-p06 .grid-3 { display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 6mm; }
+.sheet-p06 .data-band { margin-bottom: 6.5mm;
+    align-items: stretch;
+    flex-shrink: 0; }
+.sheet-p06 .table-col { grid-column: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    min-width: 0; }
+.sheet-p06 .chart-col { grid-column: 3 / 4;
+    display: flex;
+    flex-direction: column;
+    min-width: 0; }
+.sheet-p06 .data-title { margin: 0 0 2.5mm;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 10.4pt;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #121211; }
+.sheet-p06 table.ed-table { width: 100%;
+    border-collapse: collapse;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums; }
+.sheet-p06 table.ed-table thead th { text-align: left;
+    font-size: 6.9pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6b665d;
+    padding: 0 2mm 1.7mm 0;
+    border-bottom: 0.8pt solid #161615;
+    vertical-align: bottom; }
+.sheet-p06 table.ed-table thead th:last-child { padding-right: 0; }
+.sheet-p06 table.ed-table tbody td { padding: 2.2mm 2mm 2.2mm 0;
+    border-bottom: 0.4pt solid #dcd6cb;
+    font-size: 8.1pt;
+    line-height: 1.28;
+    color: #3d3b36;
+    vertical-align: top; }
+.sheet-p06 table.ed-table tbody tr:last-child td { border-bottom: none; }
+.sheet-p06 table.ed-table tbody td:last-child { padding-right: 0; }
+.sheet-p06 table.ed-table tbody td.model { color: #121211;
+    font-weight: 700;
+    white-space: nowrap; }
+.sheet-p06 table.ed-table tbody td.model span { display: block;
+    font-weight: 400;
+    font-size: 7pt;
+    color: #706b62;
+    margin-top: 0.25mm; }
+.sheet-p06 table.ed-table tbody td .mono { font-size: 7.1pt; }
+.sheet-p06 .data-source { margin-top: auto;
+    padding-top: 2.2mm;
+    font-family: "PT Mono", Menlo, monospace;
+    font-size: 6.7pt;
+    color: #7c766c; }
+.sheet-p06 .data-source a { color: inherit;
+    text-decoration: none; }
+.sheet-p06 .chart-note { margin: 2mm 0 0;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.1pt;
+    line-height: 1.32;
+    color: #5b564e; }
+.sheet-p06 .models-grid { display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 6mm;
+    row-gap: 6mm;
+    align-items: start;
+    flex-shrink: 0; }
+.sheet-p06 .model-note { min-width: 0; }
+.sheet-p06 .model-note.row-2 { padding-top: 1.5mm; }
+.sheet-p06 .model-note h2.subhead { margin: 0 0 2.2mm;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.22;
+    color: #121211; }
+.sheet-p06 .model-note p { margin: 0;
+    font-size: 9pt;
+    line-height: 1.44;
+    color: #1c1b19;
+    text-align: left;
+    hyphens: manual;
+    -webkit-hyphens: manual; }
+.sheet-p06 .model-note .src { margin-top: 2.2mm;
+    font-family: "PT Mono", Menlo, monospace;
+    font-size: 6.9pt;
+    color: #7c766c; }
+.sheet-p06 .model-note .src a { color: inherit;
+    text-decoration: none; }
+.sheet-p06 .mono { font-family: "PT Mono", Menlo, monospace;
+    font-size: 7.6pt;
+    letter-spacing: -0.02em; }
+.sheet-p06 .running-foot { display: flex;
+    justify-content: flex-end;
+    align-items: flex-end; }
+.sheet-p06 .running-foot .folio { font-family: "PT Serif", Georgia, serif;
+    font-weight: 700;
+    font-size: 9.5pt;
+    line-height: 1;
+    color: #121211; }
+.sheet-p07 .page { width: 210mm;
+    height: 297mm;
+    padding: 11mm 14mm 10mm 14mm;
+    display: grid;
+    grid-template-rows: 7mm 1fr 7mm;
+    row-gap: 4.5mm;
+    overflow: hidden;
+    background: #faf8f4; }
+.sheet-p07 .running-head { display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.4pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #706b62; }
+.sheet-p07 .running-head .section-name { color: #161615;
+    font-weight: 700; }
+.sheet-p07 .content-area { display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden; }
+.sheet-p07 .article-head { margin-bottom: 4.2mm;
+    flex-shrink: 0; }
+.sheet-p07 .article-head h1 { margin: 0 0 2.6mm;
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 24.5pt;
+    line-height: 1.06;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #121211;
+    max-width: 176mm; }
+.sheet-p07 .article-head .deck { margin: 0;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 10.1pt;
+    line-height: 1.38;
+    font-weight: 400;
+    color: #3d3b36;
+    max-width: 176mm; }
+.sheet-p07 .grid-3 { display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 6mm; }
+.sheet-p07 .top-band { margin-bottom: 4.5mm;
+    align-items: start;
+    flex-shrink: 0; }
+.sheet-p07 .bottom-band { flex: 1;
+    min-height: 0;
+    align-items: start; }
+.sheet-p07 .col { display: flex;
+    flex-direction: column;
+    min-height: 0; }
+.sheet-p07 .graphic-col { grid-column: 2 / 4;
+    display: flex;
+    flex-direction: column;
+    min-width: 0; }
+.sheet-p07 .body-text p { margin: 0;
+    font-size: 9pt;
+    line-height: 1.42;
+    color: #1c1b19;
+    text-align: left;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+    text-indent: 4.2mm; }
+.sheet-p07 .body-text p.no-indent, .sheet-p07 .body-text p:first-child, .sheet-p07 .body-text h2 + p { text-indent: 0; }
+.sheet-p07 h2.subhead { margin: 0 0 2.2mm;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 8.3pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #121211; }
+.sheet-p07 .mono { font-family: "PT Mono", Menlo, monospace;
+    font-size: 7.9pt;
+    color: #161615;
+    letter-spacing: -0.02em; }
+.sheet-p07 .graphic-title { margin: 0 0 2.8mm;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 11pt;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #121211; }
+.sheet-p07 .metrics-strip { margin-top: 4mm;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 3.5mm; }
+.sheet-p07 .metric-cell { display: flex;
+    flex-direction: column; }
+.sheet-p07 .metric-val { font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 15.2pt;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #121211;
+    margin-bottom: 1.1mm;
+    white-space: nowrap; }
+.sheet-p07 .metric-desc { font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.3pt;
+    line-height: 1.3;
+    color: #5b564e; }
+.sheet-p07 .metric-desc .mono { font-size: 6.7pt;
+    color: #5b564e; }
+.sheet-p07 .graphic-src { margin-top: 2.5mm;
+    font-family: "PT Mono", Menlo, monospace;
+    font-size: 6.7pt;
+    line-height: 1.38;
+    color: #7c766c; }
+.sheet-p07 .graphic-src a { color: inherit;
+    text-decoration: none; }
+.sheet-p07 .pullquote { margin: 3.5mm 0 0;
+    padding: 0 1mm; }
+.sheet-p07 .pullquote .qmark { display: block;
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 16pt;
+    line-height: 0.5;
+    color: #8f887d;
+    margin-bottom: 1.2mm; }
+.sheet-p07 .pullquote p { margin: 0;
+    font-family: "PT Serif", Georgia, serif;
+    font-style: italic;
+    font-size: 8.65pt;
+    line-height: 1.36;
+    color: #2b2926;
+    text-align: left;
+    text-indent: 0;
+    hyphens: none; }
+.sheet-p07 .pullquote cite { display: block;
+    margin-top: 1.5mm;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-style: normal;
+    font-size: 6.7pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7c766c; }
+.sheet-p07 .checklist { margin-top: 5.5mm; }
+.sheet-p07 .checklist-title { margin: 0 0 2.4mm;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #121211; }
+.sheet-p07 .check-item { display: grid;
+    grid-template-columns: 5mm 1fr;
+    column-gap: 1.5mm;
+    margin-bottom: 2.3mm;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 8pt;
+    line-height: 1.36;
+    color: #2c2a26;
+    text-align: left; }
+.sheet-p07 .check-item:last-child { margin-bottom: 0; }
+.sheet-p07 .check-num { font-family: "PT Serif", Georgia, serif;
+    font-weight: 700;
+    font-size: 8.5pt;
+    color: #5b564e;
+    line-height: 1.28; }
+.sheet-p07 .check-item strong { color: #121211; }
+.sheet-p07 .check-item .mono { font-size: 7.1pt; }
+.sheet-p07 .running-foot { display: flex;
+    justify-content: flex-end;
+    align-items: flex-end; }
+.sheet-p07 .running-foot .folio { font-family: "PT Serif", Georgia, serif;
+    font-weight: 700;
+    font-size: 9.5pt;
+    line-height: 1;
+    color: #121211; }
+.sheet-p08 .page { width: 210mm;
+    height: 297mm;
+    padding: 11mm 14mm 10mm 14mm;
+    display: grid;
+    grid-template-rows: 7mm 1fr 7mm;
+    row-gap: 4.5mm;
+    overflow: hidden;
+    background: #faf8f4; }
+.sheet-p08 .running-head { display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.4pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #706b62; }
+.sheet-p08 .running-head .section-name { color: #161615;
+    font-weight: 700; }
+.sheet-p08 .content-area { display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden; }
+.sheet-p08 .page-head { margin-bottom: 4.5mm;
+    flex-shrink: 0; }
+.sheet-p08 .page-head h1 { margin: 0;
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 25pt;
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #121211; }
+.sheet-p08 .mosaic-grid { flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 6.5mm;
+    row-gap: 7.5mm;
+    align-content: start;
+    align-items: start;
+    min-height: 0; }
+.sheet-p08 .span-2 { grid-column: span 2; }
+.sheet-p08 .story { display: flex;
+    flex-direction: column; }
+.sheet-p08 .story h2 { margin: 0 0 2.2mm;
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 12.6pt;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #121211; }
+.sheet-p08 .story.lead h2 { font-size: 16.2pt;
+    line-height: 1.12;
+    margin-bottom: 3mm;
+    letter-spacing: -0.015em; }
+.sheet-p08 .lead-body { display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 6.5mm;
+    align-items: start; }
+.sheet-p08 .lead-col { display: flex;
+    flex-direction: column; }
+.sheet-p08 .story p { margin: 0;
+    font-size: 9pt;
+    line-height: 1.42;
+    color: #1c1b19;
+    text-align: left;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+    text-indent: 0; }
+.sheet-p08 .story .src { margin-top: 2.3mm;
+    font-family: "PT Mono", Menlo, monospace;
+    font-size: 6.9pt;
+    color: #7c766c; }
+.sheet-p08 .story .src a { color: inherit;
+    text-decoration: none; }
+.sheet-p08 .brand-mark-wrap { margin: 0 0 2.6mm;
+    height: 14.5mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3mm 0; }
+.sheet-p08 .stat-block { margin: 0.6mm 0 2.8mm;
+    display: flex;
+    align-items: baseline;
+    gap: 2.5mm; }
+.sheet-p08 .stat-num { font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 22.5pt;
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    color: #121211;
+    white-space: nowrap; }
+.sheet-p08 .stat-caption { font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.7pt;
+    line-height: 1.26;
+    color: #5b564e; }
+.sheet-p08 .mono { font-family: "PT Mono", Menlo, monospace;
+    font-size: 7.9pt;
+    letter-spacing: -0.02em; }
+.sheet-p08 .running-foot { display: flex;
+    justify-content: flex-end;
+    align-items: flex-end; }
+.sheet-p08 .running-foot .folio { font-family: "PT Serif", Georgia, serif;
+    font-weight: 700;
+    font-size: 9.5pt;
+    line-height: 1;
+    color: #121211; }
+.sheet-p09 .page { width: 210mm;
+    height: 297mm;
+    padding: 11mm 14mm 10mm 14mm;
+    display: grid;
+    grid-template-rows: 7mm 1fr 7mm;
+    row-gap: 4.5mm;
+    overflow: hidden;
+    background: #faf8f4; }
+.sheet-p09 .running-head { display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.4pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #706b62; }
+.sheet-p09 .running-head .section-name { color: #161615;
+    font-weight: 700; }
+.sheet-p09 .content-area { display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden; }
+.sheet-p09 .article-head { margin-bottom: 5.5mm; }
+.sheet-p09 .article-head h1 { margin: 0 0 2.5mm;
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 22.5pt;
+    line-height: 1.09;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #121211;
+    max-width: 182mm; }
+.sheet-p09 .article-head .deck { margin: 0;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 10.1pt;
+    line-height: 1.38;
+    color: #3d3b36;
+    max-width: 178mm; }
+.sheet-p09 .grid-3 { display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 6mm; }
+.sheet-p09 .media-band { margin-bottom: 6.5mm;
+    align-items: stretch; }
+.sheet-p09 .yt-frame { grid-column: 1 / 3;
+    margin: 0; }
+.sheet-p09 .yt-frame a { display: block;
+    text-decoration: none; }
+.sheet-p09 .yt-frame img { display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover; }
+.sheet-p09 .hero-side { grid-column: 3 / 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; }
+.sheet-p09 .lead-quote { margin: 0;
+    padding-top: 1mm; }
+.sheet-p09 .lead-quote .qmark { display: block;
+    font-family: "PT Serif", Georgia, serif;
+    font-size: 19pt;
+    line-height: 0.55;
+    color: #8f887d;
+    margin-bottom: 2mm; }
+.sheet-p09 .lead-quote p { margin: 0;
+    font-family: "PT Serif", Georgia, serif;
+    font-style: italic;
+    font-size: 9.35pt;
+    line-height: 1.46;
+    color: #1c1b19;
+    text-align: left; }
+.sheet-p09 .video-card { margin-top: auto;
+    padding-top: 4mm;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.8pt;
+    line-height: 1.38;
+    color: #5b564e; }
+.sheet-p09 .video-card .who { font-weight: 700;
+    color: #161615;
+    margin-bottom: 0.6mm; }
+.sheet-p09 .video-card .where { margin-bottom: 1mm; }
+.sheet-p09 .video-card a { color: #7c766c;
+    text-decoration: none;
+    font-family: "PT Mono", Menlo, monospace;
+    font-size: 7pt; }
+.sheet-p09 .body-band { flex: 1;
+    min-height: 0; }
+.sheet-p09 .col { display: flex;
+    flex-direction: column;
+    min-height: 0; }
+.sheet-p09 .body-text p { margin: 0;
+    font-size: 8.95pt;
+    line-height: 1.44;
+    color: #1c1b19;
+    text-align: left;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+    text-indent: 4mm; }
+.sheet-p09 .body-text p.no-indent, .sheet-p09 .body-text h2 + p, .sheet-p09 .body-text p:first-child { text-indent: 0; }
+.sheet-p09 h2.subhead { margin: 4.5mm 0 1.8mm;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 8.2pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #121211; }
+.sheet-p09 h2.subhead.first { margin-top: 0; }
+.sheet-p09 .counter-box { margin-top: auto;
+    padding-top: 4mm; }
+.sheet-p09 .counter-title { margin: 0 0 2mm;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #121211; }
+.sheet-p09 .counter-item { margin-bottom: 2.2mm;
+    font-family: "PT Sans", "Helvetica Neue", sans-serif;
+    font-size: 7.95pt;
+    line-height: 1.35;
+    color: #3f3c37;
+    text-align: left; }
+.sheet-p09 .counter-item:last-child { margin-bottom: 0; }
+.sheet-p09 .counter-item strong { color: #121211; }
+.sheet-p09 .running-foot { display: flex;
+    justify-content: space-between;
+    align-items: flex-end; }
+.sheet-p09 .running-foot .channel-link { font-family: "PT Mono", Menlo, monospace;
+    font-size: 7.2pt;
+    letter-spacing: 0.03em;
+    color: #7c766c;
+    text-decoration: none; }
+.sheet-p09 .running-foot .folio { font-family: "PT Serif", Georgia, serif;
+    font-weight: 700;
+    font-size: 9.5pt;
+    line-height: 1;
+    color: #121211; }
+:root {
+  --desk: #e9e5dd;
+  --paper: #faf8f4;
+  --ink: #161615;
+  --muted: #6b665d;
+  --line: #d8d2c6;
+  --accent: #b57628;
+  --dark: #141619;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: "PT Serif", Georgia, serif;
+}
+
+.reader-layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 36px;
+  padding: 28px 24px 72px;
+}
+
+/* Левое динамическое оглавление на десктопе */
+.toc-sidebar {
+  width: 224px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 28px;
+  font-family: "PT Sans", -apple-system, sans-serif;
+}
+
+.toc-back {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.toc-back:hover { color: var(--ink); }
+
+.toc-issue-head {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.toc-brand {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 16px;
+  color: var(--ink);
+  letter-spacing: -0.04em;
+}
+
+.toc-date {
+  margin-top: 3px;
+  font-family: "PT Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toc-list a {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 6px;
+  align-items: baseline;
+  padding: 6px 8px;
+  border-radius: 5px;
+  text-decoration: none;
+  color: #4f4b44;
+  font-size: 13px;
+  line-height: 1.3;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.toc-list a:hover {
+  background: rgba(22, 22, 21, 0.05);
+  color: var(--ink);
+}
+
+.toc-list a.active {
+  background: rgba(181, 118, 40, 0.12);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.toc-num {
+  font-family: "PT Mono", monospace;
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.toc-sec {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.toc-tg {
+  display: inline-block;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  font-family: "PT Mono", monospace;
+  font-size: 11.5px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.toc-tg:hover { color: var(--ink); }
+
+/* Колонка полос журнала (на десктопе строго A4 210mm) */
+.sheets {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 210mm;
+  flex-shrink: 0;
+}
+
+.sheet {
+  width: 210mm;
+  background: var(--paper);
+  box-shadow: 0 3px 22px rgba(20, 22, 25, 0.1);
+  scroll-margin-top: 20px;
+}
+
+.sheet-cover {
+  background: var(--dark);
+  overflow: hidden;
+}
+
+.sheet-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sheet .page {
+  font-family: "PT Serif", Georgia, serif;
+  color: #161615;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.table-scroll {
+  width: 100%;
+}
+
+/* Плавающая мобильная навигация внизу (скрыта на широком десктопе) */
+.mobile-toc-pill {
+  display: none;
+}
+
+.mobile-drawer-backdrop {
+  display: none;
+}
+
+.mobile-drawer {
+  display: none;
+}
+
+/* На средних экранах (< 1160px) прячем боковую панель и включаем нижнюю плашку */
+@media (max-width: 1159px) {
+  .toc-sidebar {
+    display: none;
+  }
+
+  .reader-layout {
+    padding: 20px 16px 84px;
+  }
+
+  .mobile-toc-pill {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(20, 22, 25, 0.92);
+    color: #f2e8d5;
+    font-family: "PT Sans", -apple-system, sans-serif;
+    font-size: 13.5px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    max-width: calc(100vw - 28px);
+    white-space: nowrap;
+  }
+
+  .mobile-toc-pill .pill-num {
+    font-family: "PT Mono", monospace;
+    font-size: 12px;
+    color: #e0a44e;
+  }
+
+  .mobile-toc-pill .pill-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-drawer-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(20, 22, 25, 0.45);
+  }
+
+  .mobile-drawer.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    max-height: 75vh;
+    background: var(--paper);
+    border-radius: 16px 16px 0 0;
+    padding: 16px 18px 24px;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.22);
+    font-family: "PT Sans", -apple-system, sans-serif;
+  }
+
+  .drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .drawer-head a {
+    font-size: 14px;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .drawer-close {
+    border: none;
+    background: none;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--muted);
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+
+  .drawer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+  }
+
+  .drawer-list a {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 8px;
+    align-items: baseline;
+    padding: 10px 6px;
+    border-bottom: 1px solid #ece7dc;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 15px;
+  }
+
+  .drawer-list a.active {
+    color: var(--accent);
+    font-weight: 700;
+  }
+}
+
+/* Телефоны и узкие экраны (<= 840px): 1 колонка, комфортный шрифт, без обрезки A4 */
+@media (max-width: 840px) {
+  body {
+    background: var(--paper);
+  }
+
+  .reader-layout {
+    padding: 0 0 84px;
+  }
+
+  .sheets {
+    width: 100%;
+    gap: 0;
+  }
+
+  .sheet {
+    width: 100%;
+    box-shadow: none;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 0;
+  }
+
+  .sheet-cover {
+    border-bottom: none;
+  }
+
+  .sheet .page {
+    width: 100% !important;
+    height: auto !important;
+    padding: 20px 16px 26px !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .sheet .running-head {
+    font-size: 11px !important;
+    margin-bottom: 14px !important;
+    padding-bottom: 8px !important;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .sheet .content-area {
+    overflow: visible !important;
+  }
+
+  .sheet .page-head,
+  .sheet .article-head {
+    margin-bottom: 18px !important;
+  }
+
+  .sheet .page-head h1,
+  .sheet .article-head h1 {
+    font-size: 26px !important;
+    line-height: 1.15 !important;
+    max-width: none !important;
+    margin: 0 0 10px !important;
+  }
+
+  .sheet .article-head .deck {
+    font-size: 15.5px !important;
+    line-height: 1.48 !important;
+    max-width: none !important;
+  }
+
+  .sheet .mosaic-grid,
+  .sheet .grid-3,
+  .sheet .lead-body,
+  .sheet .story-split,
+  .sheet .models-grid {
+    grid-template-columns: 1fr !important;
+    row-gap: 20px !important;
+    column-gap: 0 !important;
+  }
+
+  .sheet .top-band,
+  .sheet .media-band,
+  .sheet .data-band {
+    margin-bottom: 22px !important;
+  }
+
+  .sheet .span-2,
+  .sheet .table-col,
+  .sheet .chart-col,
+  .sheet .graphic-col,
+  .sheet .yt-frame,
+  .sheet .hero-side {
+    grid-column: auto !important;
+  }
+
+  .sheet .story h2,
+  .sheet .story.lead h2 {
+    font-size: 20px !important;
+    line-height: 1.2 !important;
+    margin: 0 0 8px !important;
+  }
+
+  .sheet h2.subhead {
+    font-size: 13px !important;
+    margin: 16px 0 8px !important;
+  }
+
+  .sheet .story p,
+  .sheet .body-text p,
+  .sheet .model-note p {
+    font-size: 16px !important;
+    line-height: 1.58 !important;
+    text-align: left !important;
+    text-indent: 0 !important;
+    margin: 0 0 12px !important;
+  }
+
+  .sheet .story p:last-child,
+  .sheet .body-text p:last-child,
+  .sheet .model-note p:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .sheet .mono {
+    font-size: 0.88em !important;
+  }
+
+  .sheet .src,
+  .sheet .caption-src,
+  .sheet .graphic-src,
+  .sheet .data-source,
+  .sheet .article-sources,
+  .sheet .video-card a {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    margin-top: 10px !important;
+    word-break: break-word;
+  }
+
+  .sheet .brand-mark-wrap {
+    height: auto !important;
+    justify-content: flex-start !important;
+    margin: 0 0 10px !important;
+  }
+
+  .sheet .cutout-wrap img,
+  .sheet .gopher-wrap img {
+    max-height: 220px !important;
+    width: auto !important;
+    max-width: 100% !important;
+  }
+
+  .sheet .gopher-wrap {
+    height: auto !important;
+    margin: 0 0 10px !important;
+  }
+
+  .sheet .photo-frame {
+    height: auto !important;
+    max-width: 340px;
+  }
+
+  .sheet .stat-block {
+    margin: 4px 0 12px !important;
+    gap: 10px !important;
+  }
+
+  .sheet .stat-num {
+    font-size: 30px !important;
+  }
+
+  .sheet .stat-caption,
+  .sheet .chart-note,
+  .sheet .data-rows,
+  .sheet .video-card,
+  .sheet .check-item,
+  .sheet .counter-item {
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
+  }
+
+  .sheet .data-title,
+  .sheet .graphic-title {
+    font-size: 16px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .sheet .metrics-strip {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px !important;
+    margin-top: 14px !important;
+  }
+
+  .sheet .metric-val {
+    font-size: 22px !important;
+  }
+
+  .sheet .metric-desc {
+    font-size: 12.5px !important;
+  }
+
+  .sheet .table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sheet table.ed-table {
+    min-width: 480px;
+  }
+
+  .sheet table.ed-table thead th {
+    font-size: 11px !important;
+    padding: 6px 10px 6px 0 !important;
+  }
+
+  .sheet table.ed-table tbody td {
+    font-size: 13.5px !important;
+    padding: 8px 10px 8px 0 !important;
+  }
+
+  .sheet table.ed-table tbody td.model span {
+    font-size: 11.5px !important;
+  }
+
+  .sheet .pullquote,
+  .sheet .lead-quote {
+    margin: 14px 0 !important;
+    padding: 12px 14px !important;
+    background: #f1ede5;
+    border-left: 3px solid var(--accent);
+  }
+
+  .sheet .pullquote .qmark,
+  .sheet .lead-quote .qmark {
+    display: none !important;
+  }
+
+  .sheet .pullquote p,
+  .sheet .lead-quote p {
+    font-size: 15.5px !important;
+    line-height: 1.5 !important;
+  }
+
+  .sheet .pullquote cite {
+    font-size: 11.5px !important;
+    margin-top: 6px !important;
+  }
+
+  .sheet .checklist,
+  .sheet .counter-box {
+    margin-top: 18px !important;
+  }
+
+  .sheet .checklist-title,
+  .sheet .counter-title {
+    font-size: 12px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .sheet .check-item {
+    grid-template-columns: 24px 1fr !important;
+    column-gap: 8px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .sheet .check-num {
+    font-size: 13px !important;
+  }
+
+  .sheet .running-foot {
+    margin-top: 18px !important;
+  }
+
+  .sheet .running-foot .folio {
+    font-size: 13px !important;
+  }
+
+  .sheet .running-foot .channel-link {
+    font-size: 11.5px !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="reader-layout">
+    <aside class="toc-sidebar" aria-label="Оглавление выпуска">
+      <a class="toc-back" href="../../">← Все выпуски</a>
+      <div class="toc-issue-head">
+        <div class="toc-brand">JOURNAL.md</div>
+        <div class="toc-date">№ 01 · 20 декабря 2026</div>
+      </div>
+      <ul class="toc-list">
+        <li><a href="#p-01" data-target="p-01"><span class="toc-num">01</span><span><span class="toc-sec">Обложка</span>Лицензия без Anthropic</span></a></li><li><a href="#p-02" data-target="p-02"><span class="toc-num">02</span><span><span class="toc-sec">НОВОСТИ</span>Индустрия и скандалы</span></a></li><li><a href="#p-03" data-target="p-03"><span class="toc-num">03</span><span><span class="toc-sec">НОВОСТИ</span>Рынок, наука и код</span></a></li><li><a href="#p-04" data-target="p-04"><span class="toc-num">04</span><span><span class="toc-sec">РАЗБОР</span>Как Сергей Брин взял под контроль ИИ в Google</span></a></li><li><a href="#p-05" data-target="p-05"><span class="toc-num">05</span><span><span class="toc-sec">РЕЛИЗЫ</span>Главные релизы недели</span></a></li><li><a href="#p-06" data-target="p-06"><span class="toc-num">06</span><span><span class="toc-sec">МОДЕЛИ</span>Неделя быстрых моделей: Gemini 4 Helium против открытых весов</span></a></li><li><a href="#p-07" data-target="p-07"><span class="toc-num">07</span><span><span class="toc-sec">РАЗБОР</span>Зачем Anthropic создала Rattle и где обрывается его верификация</span></a></li><li><a href="#p-08" data-target="p-08"><span class="toc-num">08</span><span><span class="toc-sec">БЕЗОПАСНОСТЬ</span>Атаки на агентов и кибермодели</span></a></li><li><a href="#p-09" data-target="p-09"><span class="toc-num">09</span><span><span class="toc-sec">ИНТЕРВЬЮ</span>Дарио Амодеи: «Наша криптография никогда не была такой надёжной, как мы думали»</span></a></li>
+      </ul>
+      <a class="toc-tg" href="https://t.me/greenrus_ai" target="_blank" rel="noopener">t.me/greenrus_ai</a>
+    </aside>
+
+    <main class="sheets">
+      <section class="sheet sheet-cover" id="p-01" data-folio="01" data-label="Обложка"><img src="./cover.jpg" alt="Обложка JOURNAL.md № 01"></section><section class="sheet sheet-p02" id="p-02" data-folio="02" data-label="Новости">
+<div class="page">
+    <header class="running-head">
+      <div class="section-name">НОВОСТИ</div>
+      <div>ВЫПУСК №&nbsp;01 · 20&nbsp;ДЕКАБРЯ&nbsp;2026</div>
+    </header>
+
+    <div class="content-area">
+      <section class="page-head">
+        <h1>Индустрия и&nbsp;скандалы</h1>
+      </section>
+
+      <main class="mosaic-grid">
+        <!-- ЯРУС 1, КОЛОНКИ 1–2: СЮЖЕТ 1 (ЛИД С ОБЛОЖКИ) -->
+        <article class="story lead span-2">
+          <div class="brand-mark-wrap compact">
+            <svg width="46" height="32" viewBox="0 0 92 65" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;" aria-label="Anthropic">
+              <path fill="#C86446" d="M66.5 0H52.4L77.9 65H92L66.5 0ZM25.5 0L0 65H14.4L19.6 51.3H46.3L51.5 65H65.9L40.4 0H25.5ZM24.4 38.7L33 16L41.6 38.7H24.4Z"/>
+            </svg>
+          </div>
+          <h2>Anthropic запретит Claude предобучение&nbsp;— в&nbsp;ответ вышла <span style="white-space:nowrap">MITNC-1.0</span></h2>
+          <div class="lead-body">
+            <p>
+              Со&nbsp;следующей модели Opus система Claude перестанет помогать с&nbsp;предобучением LLM (токенизаторами, архитектурами, оптимизаторами и&nbsp;масштабированием)&nbsp;— с&nbsp;видимым откатом на&nbsp;раннюю версию. В&nbsp;Anthropic уточнили, что правки в&nbsp;обучении с&nbsp;Fable&nbsp;5.2 уже удерживают прогресс публичных моделей около уровня Opus&nbsp;5.5. Запрет совпал с&nbsp;отчётом Epoch&nbsp;AI: среди 131&nbsp;проверенной модели признаки дистилляции Claude нашли у&nbsp;Kimi&nbsp;K3, GLM-5.3 и&nbsp;Qwen3.8-2.4T.
+            </p>
+            <div class="lead-col">
+              <p>
+                В&nbsp;ответ разработчики опубликовали лицензию <span class="mono" style="white-space:nowrap">MITNC-1.0</span> («MIT для всех, кроме Anthropic»), набравшую более 570&nbsp;голосов на&nbsp;Hacker&nbsp;News. Она закрывает код для Anthropic, её&nbsp;краулеров и&nbsp;обучения моделей, добавляя запрет на&nbsp;сбор данных (TDM) по&nbsp;ст.&nbsp;4(3) директивы ЕС&nbsp;2019/790.
+              </p>
+              <div class="src"><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">anthropic.com</a></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ЯРУС 1, КОЛОНКА 3: СЮЖЕТ 3 -->
+        <article class="story">
+          <h2>Нил Нанда ушёл из&nbsp;Google DeepMind в&nbsp;METR</h2>
+          <p>
+            Руководитель направления интерпре&shy;тируемости Google DeepMind Нил Нанда объявил об&nbsp;уходе после трёх лет работы. Он&nbsp;переходит в&nbsp;METR, где займётся оценкой выравнивания (alignment) передовых моделей. По&nbsp;прогнозу Нанды, мониторинг цепочки рассуждений (CoT) потеряет надёжность через 3–12&nbsp;месяцев, поэтому он&nbsp;призвал правительства замедлить темп разработки&nbsp;ИИ.
+          </p>
+          <div class="src"><a href="https://x.com/NeelNanda5/status/2134011578966216936" target="_blank" rel="noopener">x.com/NeelNanda5</a></div>
+        </article>
+
+        <!-- ЯРУС 2, КОЛОНКА 1: СЮЖЕТ 2 (чистый текст, выровнен по верху Яруса 2) -->
+        <article class="story">
+          <h2>Альтман предложил раздавать «триллион токенов» вместо денег</h2>
+          <p>
+            В&nbsp;декабре в&nbsp;соцсетях разошёлся фрагмент подкаста Тео Вона <i>This Past Weekend</i> (июль 2025&nbsp;года), где Сэм Альтман в&nbsp;мысленном эксперименте описал «универсальное базовое богатство»&nbsp;— годовую квоту в&nbsp;1&nbsp;трлн токенов с&nbsp;правом продажи. Критики указали на&nbsp;ошибку в&nbsp;расчёте (8&nbsp;квинтиллионов на&nbsp;8&nbsp;млрд человек дают 1&nbsp;млрд, а&nbsp;не&nbsp;1&nbsp;трлн), невозможность напрямую оплачивать ими еду или аренду и&nbsp;быстрое удешевление инференса.
+          </p>
+          <div class="src">This Past Weekend / Theo Von</div>
+        </article>
+
+        <!-- ЯРУС 2, КОЛОНКА 2: СЮЖЕТ 4 -->
+        <article class="story">
+          <h2>В&nbsp;Anthropic агентов в&nbsp;8&nbsp;раз больше, чем людей</h2>
+          <div class="stat-block">
+            <span class="stat-num">43&nbsp;000</span>
+            <span class="stat-caption">агентов одновременно<br>на&nbsp;5&nbsp;300 сотрудников</span>
+          </div>
+          <p>
+            По&nbsp;отчёту Anthropic Institute <i>Scaling Agents</i>, в&nbsp;компании работают около 43&nbsp;000 агентов Claude (72&nbsp;%&nbsp;— в&nbsp;группах от&nbsp;десяти). Доля задач, рассчитанных на&nbsp;неделю, выросла с&nbsp;4&nbsp;% до&nbsp;70&nbsp;%, а&nbsp;число агентных часов с&nbsp;конца 2025&nbsp;года&nbsp;— в&nbsp;500&nbsp;раз. Независимой проверки методики нет, а&nbsp;в&nbsp;тесте OpenAI 94&nbsp;исследователя верно понимали лишь 45&nbsp;% решений агента Codex.
+          </p>
+          <div class="src"><a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">anthropic.com/institute</a></div>
+        </article>
+
+        <!-- ЯРУС 2, КОЛОНКА 3: СЮЖЕТ 5 -->
+        <article class="story">
+          <div class="brand-mark-wrap">
+            <svg width="48" height="48" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;" aria-label="OpenAI">
+              <path fill="#10a37f" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
+            </svg>
+          </div>
+          <h2>Общие лимиты ChatGPT и&nbsp;Codex возмутили подписчиков</h2>
+          <p>
+            OpenAI перевела рассуждающие модели, Codex, голос, генерацию изображений и&nbsp;агентные задачи в&nbsp;ChatGPT на&nbsp;общую квоту для тарифов Plus и&nbsp;выше. Запись в&nbsp;списке изменений собрала 147&nbsp;баллов на&nbsp;Hacker&nbsp;News и&nbsp;сотни голосов в&nbsp;ветках жалоб на&nbsp;r/OpenAI. Подписчики Plus ($20 в&nbsp;месяц) отмечают, что обычный чат теперь расходует тот&nbsp;же запас, а&nbsp;недельный лимит GPT-6.3 в&nbsp;одном из&nbsp;случаев иссяк примерно за&nbsp;три часа.
+          </p>
+          <div class="src"><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener">help.openai.com</a></div>
+        </article>
+      </main>
+    </div>
+
+    <footer class="running-foot">
+      <span class="folio">02</span>
+    </footer>
+  </div>
+</section><section class="sheet sheet-p03" id="p-03" data-folio="03" data-label="Новости">
+<div class="page">
+    <header class="running-head">
+      <div class="section-name">НОВОСТИ</div>
+      <div>ВЫПУСК №&nbsp;01 · 20&nbsp;ДЕКАБРЯ&nbsp;2026</div>
+    </header>
+
+    <div class="content-area">
+      <section class="page-head">
+        <h1>Рынок, наука и&nbsp;код</h1>
+      </section>
+
+      <main class="mosaic-grid">
+        <!-- ЯРУС 1, КОЛОНКИ 1–2: СЮЖЕТ 6 -->
+        <article class="story lead span-2">
+          <h2>Долги под залог ИИ-чипов достигли $232&nbsp;млрд</h2>
+          <div class="story-split">
+            <div class="story-split-text">
+              <div class="stat-block">
+                <span class="stat-num">$232&nbsp;млрд</span>
+                <span class="stat-caption">мировой объём займов<br>под ИИ-процессоры</span>
+              </div>
+              <p>
+                По&nbsp;данным <i>Financial Times</i>, мировой объём займов под залог ИИ-процессоров достиг $232&nbsp;млрд&nbsp;— почти всю сумму привлекли в&nbsp;2026&nbsp;году. Компании всё чаще финансируют лизинг чипов в&nbsp;долг под само оборудование: среди крупнейших сделок&nbsp;— около $98&nbsp;млрд через Broadcom для Anthropic и&nbsp;$44&nbsp;млрд для SpaceX. В&nbsp;Moody’s предупреждают, что из-за быстрой смены поколений GPU их&nbsp;остаточная стоимость через три года близка к&nbsp;нулю.
+              </p>
+              <div class="src">Financial Times</div>
+            </div>
+            <div class="cutout-wrap">
+              <img src="./assets/gpu-cutout.jpg" alt="Ускоритель вычислений GPU с медными радиаторами">
+            </div>
+          </div>
+        </article>
+
+        <!-- ЯРУС 1, КОЛОНКА 3: СЮЖЕТ 7 -->
+        <article class="story">
+          <h2>Replit купила открытый агент разработки Cline</h2>
+          <p>
+            Replit приобрела открытый агент разработки Cline, набравший более 15&nbsp;млн загрузок; для компании это крупнейшая покупка в&nbsp;истории. Авторы заявили, что исходный код проекта сохранит свободную лицензию Apache&nbsp;2.0. При этом часть прежних продуктов закроется: сервис ClinePass и&nbsp;кредиты Cline прекратят работу 15&nbsp;января 2027&nbsp;года.
+          </p>
+          <div class="src"><a href="https://x.com/lxuao/status/2133454658798772322" target="_blank" rel="noopener">x.com/lxuao</a></div>
+        </article>
+
+        <!-- ЯРУС 2, КОЛОНКА 1: СЮЖЕТ 8 -->
+        <article class="story">
+          <h2>101 доказательство в&nbsp;Lean и&nbsp;спор о&nbsp;Claude Conjectures</h2>
+          <p>
+            Эндрю Сазерленд из&nbsp;MIT проверил 14,6&nbsp;млн строк Lean из&nbsp;репозитория Alpöge–Anonymous–Claude: ядра приняли 101&nbsp;теорему, но&nbsp;соответствие формальных записей замыслу остаётся под вопросом, а&nbsp;группа AGMAI раскритиковала закрытость деталей. Параллельно Anthropic опубликовала каталог биогипотез <span class="mono">Claude Conjectures</span> с&nbsp;грантами до&nbsp;$100&nbsp;млн (Дарио Амодеи оценил точность в&nbsp;75–80&nbsp;%). Биолог Джейкоб Уэст-Робертс заявил, что каталог воспроизводит его неопубли&shy;кованные эксперименты.
+          </p>
+          <div class="data-rows">
+            <div class="data-row"><span>Принято теорем в&nbsp;Lean</span><strong>101</strong></div>
+            <div class="data-row"><span>Проверено строк кода</span><strong>14,6&nbsp;млн</strong></div>
+            <div class="data-row"><span>Гранты на&nbsp;биогипотезы</span><strong>$100&nbsp;млн</strong></div>
+          </div>
+          <div class="src"><a href="https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html" target="_blank" rel="noopener">math.mit.edu</a></div>
+        </article>
+
+        <!-- ЯРУС 2, КОЛОНКА 2: СЮЖЕТ 10 -->
+        <article class="story">
+          <div class="brand-mark-wrap" style="justify-content: center; height: 18mm; margin-bottom: 2.6mm;">
+            <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;" aria-label="Google">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+          </div>
+          <h2>Google заплатит $1&nbsp;млрд и&nbsp;даст школам отключить ИИ в&nbsp;Поиске</h2>
+          <p>
+            По&nbsp;условиям мирового соглашения с&nbsp;Федеральной торговой комиссией США (FTC) Google выплатит $1&nbsp;млрд (сообщает Reuters) и&nbsp;расширит настройки контроля&nbsp;ИИ. Как уточнила компания в&nbsp;своём блоге, школы и&nbsp;родители смогут выбрать Поиск без AI&nbsp;Overviews, AI&nbsp;Mode и&nbsp;Lens и&nbsp;полностью отключить Gemini.
+          </p>
+          <div class="src"><a href="https://blog.google/products-and-platforms/products/education/ai-products-controls/" target="_blank" rel="noopener">blog.google</a></div>
+        </article>
+
+        <!-- ЯРУС 2, КОЛОНКА 3: СЮЖЕТ 9 -->
+        <article class="story">
+          <div class="gopher-wrap">
+            <img src="./assets/go-gopher-cutout.jpg" alt="Go Gopher">
+          </div>
+          <h2>Go ввела правила для кода с&nbsp;ИИ</h2>
+          <p>
+            Команда языка Go опубликовала в&nbsp;блоге правила для изменений, подготовленных с&nbsp;помощью LLM. По&nbsp;данным разработчиков, поток запросов на&nbsp;изменение кода (CL) вырос более чем вдвое, при этом доля принятых «случайных» правок снизилась до&nbsp;30&nbsp;%. Новая политика не&nbsp;запрещает ИИ полностью, но&nbsp;обязывает авторов лично разбираться в&nbsp;каждой правке, проверять её&nbsp;и&nbsp;не&nbsp;указывать ИИ соавтором.
+          </p>
+          <div class="src"><a href="https://go.dev/blog/llm-era" target="_blank" rel="noopener">go.dev/blog</a></div>
+        </article>
+      </main>
+    </div>
+
+    <footer class="running-foot">
+      <span class="folio">03</span>
+    </footer>
+  </div>
+</section><section class="sheet sheet-p04" id="p-04" data-folio="04" data-label="Разбор">
+<div class="page">
+    <header class="running-head">
+      <div class="section-name">РАЗБОР</div>
+      <div>ВЫПУСК №&nbsp;01 · 20&nbsp;ДЕКАБРЯ&nbsp;2026</div>
+    </header>
+
+    <div class="content-area">
+      <section class="article-head">
+        <h1>Как Сергей&nbsp;Брин взял под&nbsp;контроль ИИ&nbsp;в&nbsp;Google</h1>
+        <p class="deck">
+          По&nbsp;данным <em>Financial Times</em>, сооснователь компании без&nbsp;официальной должности стал главным распорядителем квот на&nbsp;TPU и&nbsp;GPU. Ускорение релизов Gemini совпало с&nbsp;ростом внутренних трений.
+        </p>
+      </section>
+
+      <!-- ВЕРХНИЙ ЯРУС: col 1 — вводный текст, col 2 — портрет, col 3 — векторная схема -->
+      <section class="grid-3 top-band">
+        <div class="col body-text">
+          <p>
+            В&nbsp;Alphabet у&nbsp;Сергея Брина нет исполнительного поста. Тем&nbsp;не&nbsp;менее, по&nbsp;данным <em>Financial Times</em>, он&nbsp;перешёл в&nbsp;«режим основателя» (прямое управление в&nbsp;обход иерархии) и&nbsp;замкнул на&nbsp;себе распреде&shy;ление дефицитных квот на&nbsp;ИИ-чипы.
+          </p>
+          <p>
+            Команды всё&nbsp;чаще запрашивают мощности напрямую у&nbsp;Брина, минуя гендиректора Сундара Пичаи. По&nbsp;сведениям издания, в&nbsp;ряде случаев Пичаи оставался в&nbsp;стороне от&nbsp;ключевых ИИ-решений.
+          </p>
+        </div>
+
+        <figure class="photo-col">
+          <div class="photo-frame">
+            <img src="./assets/sergey-brin-2026.jpg" alt="Сергей Брин на саммите в Вашингтоне, октябрь 2026 года">
+          </div>
+          <figcaption class="caption-src">
+            Сергей&nbsp;Брин на&nbsp;саммите в&nbsp;Вашингтоне, октябрь 2026&nbsp;года. Архив&nbsp;Белого дома / Wikimedia Commons.
+          </figcaption>
+        </figure>
+
+        <figure class="graphic-col">
+          <div class="graphic-title">Как распределяются квоты на&nbsp;TPU и&nbsp;GPU (по&nbsp;данным <em>Financial Times</em>)</div>
+
+          <div class="graphic-svg-wrap">
+            <svg viewBox="0 0 214 212" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <!-- Вертикальная ось процесса -->
+              <line x1="10.5" y1="20" x2="10.5" y2="56" stroke="#9E978B" stroke-width="1"/>
+              <line x1="10.5" y1="56" x2="10.5" y2="104" stroke="#3D3B37" stroke-width="1.15"/>
+              <line x1="10.5" y1="104" x2="10.5" y2="152" stroke="#B57628" stroke-width="1.4"/>
+
+              <polygon points="8.2,40.5 10.5,45.5 12.8,40.5" fill="#9E978B"/>
+              <polygon points="8.2,88.5 10.5,93.5 12.8,88.5" fill="#3D3B37"/>
+              <polygon points="8.2,136.5 10.5,141.5 12.8,136.5" fill="#B57628"/>
+
+              <!-- Узел 1 -->
+              <circle cx="10.5" cy="12" r="9" fill="#faf8f4" stroke="#9E978B" stroke-width="1.2"/>
+              <text x="10.5" y="15.2" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="9" font-weight="700" fill="#3D3B37">1</text>
+              <text x="26" y="11" font-family="PT Sans, sans-serif" font-size="9.2" font-weight="700" fill="#161615">Команды Google</text>
+              <text x="26" y="23" font-family="PT Sans, sans-serif" font-size="7.9" fill="#5b564e">запрашивают квоты на обучение</text>
+              <text x="26" y="33.5" font-family="PT Sans, sans-serif" font-size="7.9" fill="#5b564e">и согласование проектов</text>
+
+              <!-- Узел 2 -->
+              <circle cx="10.5" cy="58" r="9" fill="#3D3B37"/>
+              <text x="10.5" y="61.2" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="9" font-weight="700" fill="#faf8f4">2</text>
+              <text x="26" y="57" font-family="PT Sans, sans-serif" font-size="9.2" font-weight="700" fill="#161615">Мимо гендиректора Пичаи</text>
+              <text x="26" y="69" font-family="PT Sans, sans-serif" font-size="7.9" fill="#5b564e">запросы идут напрямую</text>
+              <text x="26" y="79.5" font-family="PT Sans, sans-serif" font-size="7.9" fill="#5b564e">к сооснователю компании</text>
+
+              <!-- Узел 3 (ключевой акцент — охра) -->
+              <circle cx="10.5" cy="105" r="9" fill="#B57628"/>
+              <text x="10.5" y="108.2" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="9" font-weight="700" fill="#faf8f4">3</text>
+              <text x="26" y="104" font-family="PT Sans, sans-serif" font-size="9.2" font-weight="700" fill="#121211">Сергей Брин</text>
+              <text x="26" y="116" font-family="PT Sans, sans-serif" font-size="7.9" fill="#5b564e">без официальной должности</text>
+              <text x="26" y="126.5" font-family="PT Sans, sans-serif" font-size="7.9" fill="#5b564e">распределяет TPU и GPU</text>
+
+              <!-- Узел 4 -->
+              <circle cx="10.5" cy="153" r="9" fill="#faf8f4" stroke="#B57628" stroke-width="1.35"/>
+              <text x="10.5" y="156.2" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="9" font-weight="700" fill="#3D3B37">4</text>
+              <text x="26" y="152" font-family="PT Sans, sans-serif" font-size="9.2" font-weight="700" fill="#161615">Распределение квот</text>
+
+              <!-- Ветка приоритета (охра) -->
+              <line x1="26" y1="162" x2="26" y2="181" stroke="#B57628" stroke-width="2.2"/>
+              <text x="32.5" y="167.5" font-family="PT Sans, sans-serif" font-size="7.9" fill="#5b564e"><tspan font-weight="700" fill="#161615">Приоритет:</tspan>&nbsp;масштабирование Gemini</text>
+              <text x="32.5" y="178" font-family="PT Sans, sans-serif" font-size="7.9" fill="#5b564e">и работы по RSI (самоулучшению)</text>
+
+              <!-- Ветка сокращения (спокойный серый) -->
+              <line x1="26" y1="189" x2="26" y2="206" stroke="#DDD7CB" stroke-width="2.2"/>
+              <text x="32.5" y="195" font-family="PT Sans, sans-serif" font-size="7.9" fill="#5b564e"><tspan font-weight="700" fill="#161615">Сокращение:</tspan>&nbsp;часть экспериментальных</text>
+              <text x="32.5" y="205.5" font-family="PT Sans, sans-serif" font-size="7.9" fill="#5b564e">проектов теряет квоты</text>
+            </svg>
+          </div>
+
+          <figcaption class="graphic-src">
+            <a href="https://www.ft.com/stream/30cb2ac2-7afb-4288-9332-3a9f364def6b" target="_blank" rel="noopener">ft.com/stream/30cb2ac2-7afb…</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- НИЖНИЙ ЯРУС: 3 строгие журнальные колонки (без pullquote) -->
+      <section class="grid-3 bottom-band">
+        <div class="col body-text">
+          <h2 class="subhead">Власть через квоты</h2>
+          <p>
+            В&nbsp;обучении больших моделей доступ к&nbsp;TPU и&nbsp;GPU определяет судьбу проекта раньше любых планов. По&nbsp;данным <em>Financial Times</em>, Брин направляет мощности на&nbsp;масштабирование Gemini и&nbsp;рекурсивное самоулучшение ИИ&nbsp;(RSI&nbsp;— системы, оптимизи&shy;рующие собственное обучение).
+          </p>
+          <p>
+            Квоты части других экспериментальных проектов при&nbsp;этом сокращаются: контроль над&nbsp;чипами стал фактическим центром власти.
+          </p>
+        </div>
+
+        <div class="col body-text">
+          <h2 class="subhead">Темп релизов</h2>
+          <p>
+            Интенсивность гонки показала неделя 14–19&nbsp;декабря. Google DeepMind выпустила экономичную Gemini&nbsp;4&nbsp;Helium ($1,50/$7,50 за&nbsp;1&nbsp;млн токенов): на&nbsp;SimpleBench она набрала 92,6&nbsp;% наравне с&nbsp;Gemini&nbsp;4&nbsp;Carbon, обойдя Claude Opus&nbsp;5.5 (88,4&nbsp;%) и&nbsp;GPT-6.3&nbsp;Astra (86,6&nbsp;%), а&nbsp;в&nbsp;Artificial Analysis Intelligence Index&nbsp;v5.1 получила 55&nbsp;баллов.
+          </p>
+          <p>
+            Тогда&nbsp;же вышли кибермодель Gemini Titanium (по&nbsp;данным Google&nbsp;— 140&nbsp;новых уязвимостей в&nbsp;Chromium за&nbsp;48&nbsp;часов теста) и&nbsp;открытый индексатор кода SpannerCG: по&nbsp;заявлению компании, он&nbsp;снижает расход токенов до&nbsp;50&nbsp;%.
+          </p>
+        </div>
+
+        <div class="col body-text">
+          <h2 class="subhead">Цена перестройки</h2>
+          <p>
+            По&nbsp;оценке источников <em>Financial Times</em>, переход от&nbsp;академического консенсуса к&nbsp;жёсткой продуктовой гонке вызвал крупнейшую кадровую перестройку в&nbsp;Google за&nbsp;десятилетия. 19&nbsp;декабря Google DeepMind покинул глава направления интерпре&shy;тируемости Нил&nbsp;Нанда, перейдя в&nbsp;METR.
+          </p>
+
+          <aside class="checklist">
+            <div class="checklist-title">Ключевые факты и&nbsp;оговорки</div>
+            <div class="check-item">
+              <span class="check-num">01</span>
+              <div><strong>Позиция компании.</strong> Google и&nbsp;Брин публично не&nbsp;комментировали расследование <em>Financial Times</em> и&nbsp;схему распределения квот.</div>
+            </div>
+            <div class="check-item">
+              <span class="check-num">02</span>
+              <div><strong>Уход Нанды.</strong> Прямая связь с&nbsp;решениями Брина не&nbsp;подтверждена: исследователь указывал на&nbsp;падение эффективности мониторинга цепочек рассуждений (CoT) в&nbsp;перспективе 3–12&nbsp;месяцев.</div>
+            </div>
+            <div class="check-item">
+              <span class="check-num">03</span>
+              <div><strong>Источники цифр.</strong> SimpleBench и&nbsp;Artificial Analysis&nbsp;— независимые замеры; данные по&nbsp;Gemini Titanium и&nbsp;SpannerCG (до&nbsp;−50&nbsp;% токенов и&nbsp;до&nbsp;−65&nbsp;% вызовов инструментов) приведены самой Google.</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <div class="article-sources">
+        Источники:
+        <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">blog.google/introducing-gemini-helium</a> ·
+        <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener">blog.google/gemini-titanium-frontier-cyber-defense</a> ·
+        <a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner" target="_blank" rel="noopener">cloud.google.com/spanner-code-graphs</a> ·
+        <a href="https://simple-bench.com/" target="_blank" rel="noopener">simple-bench.com</a> ·
+        <a href="https://x.com/NeelNanda5/status/2134011578966216936" target="_blank" rel="noopener">x.com/NeelNanda5</a>
+      </div>
+    </div>
+
+    <footer class="running-foot">
+      <span class="folio">04</span>
+    </footer>
+  </div>
+</section><section class="sheet sheet-p05" id="p-05" data-folio="05" data-label="Релизы">
+<div class="page">
+    <header class="running-head">
+      <div class="section-name">РЕЛИЗЫ</div>
+      <div>ВЫПУСК №&nbsp;01 · 20&nbsp;ДЕКАБРЯ&nbsp;2026</div>
+    </header>
+
+    <div class="content-area">
+      <section class="page-head">
+        <h1>Главные релизы недели</h1>
+      </section>
+
+      <main class="mosaic-grid">
+        <!-- ЯРУС 1, КОЛОНКИ 1–2: ХЕДЛАЙНЕР (OpenAI Skydive) -->
+        <article class="story lead span-2">
+          <h2>OpenAI запустила Skydive&nbsp;— голосовое управление Mac и&nbsp;Windows</h2>
+          <div class="lead-body">
+            <div class="lead-col">
+              <div class="stat-block">
+                <span class="stat-num">17×</span>
+                <span class="stat-caption">быстрее прежнего computer&nbsp;use<br>(данные OpenAI)</span>
+              </div>
+              <p>
+                14&nbsp;декабря OpenAI запустила в&nbsp;ChatGPT для macOS режим Skydive&nbsp;— голосовое управление экраном на&nbsp;GPT-6.1&nbsp;Terra. По&nbsp;данным компании, он&nbsp;в&nbsp;17&nbsp;раз быстрее прежнего управления компьютером (computer&nbsp;use) и&nbsp;проходит OSWorld&nbsp;2.1 примерно за&nbsp;2&nbsp;минуты вместо&nbsp;11; независимых замеров нет. 19&nbsp;декабря вышла версия для Windows, а&nbsp;подписчикам Plus и&nbsp;Business Standard открыли час бесплатного доступа в&nbsp;неделю до&nbsp;2&nbsp;января.
+              </p>
+            </div>
+            <div class="lead-col">
+              <div class="cutout-wrap">
+                <img src="./assets/laptop-skydive-cutout.jpg" alt="Ноутбук с интерфейсом Skydive">
+              </div>
+              <p>
+                За&nbsp;неделю набрали популярность открытые альтернативы. <span class="mono">Freefall</span> (MIT) работает на&nbsp;macOS с&nbsp;предвари&shy;тельными версиями для Windows и&nbsp;Linux, поддерживая облачные и&nbsp;локальные модели. <span class="mono">Opensky</span> собрал около 580&nbsp;голосов на&nbsp;Hacker&nbsp;News, а&nbsp;Go-инструмент <span class="mono">divemakeup</span> (~30&nbsp;МБ), поддерживающий собственные API-ключи и&nbsp;MCP,&nbsp;— 281&nbsp;голос там&nbsp;же.
+              </p>
+              <div class="src"><a href="https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control" target="_blank" rel="noopener">theverge.com</a></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ЯРУС 1, КОЛОНКА 3: Claude Live Translation -->
+        <article class="story">
+          <div class="brand-mark-wrap">
+            <svg width="46" height="46" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;" aria-label="Claude">
+              <path fill="#D97757" d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"/>
+            </svg>
+          </div>
+          <h2>Claude переводит живые разговоры на&nbsp;50&nbsp;языках</h2>
+          <p>
+            19&nbsp;декабря Anthropic добавила в&nbsp;приложения Claude для iPhone и&nbsp;Android бета-режим Live Translation&nbsp;— синхронный голосовой перевод на&nbsp;50&nbsp;языках. Сценарий рассчитан на&nbsp;двух собеседников с&nbsp;одним смартфоном: модель переводит реплики вслух и&nbsp;текстом, сохраняя расшифровку в&nbsp;чатах. Функция открыта на&nbsp;тарифах Pro, Max и&nbsp;Ultra. Список языков, задержка и&nbsp;независимые замеры точности не&nbsp;опубликованы.
+          </p>
+          <div class="src"><a href="https://claude.com/changelog/claude-translates-face-to-face-conversations" target="_blank" rel="noopener">claude.com</a></div>
+        </article>
+
+        <!-- ЯРУС 2, КОЛОНКА 1: OpenAI GPT-Live-1.2 -->
+        <article class="story">
+          <div class="brand-mark-wrap">
+            <svg width="46" height="46" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;" aria-label="OpenAI">
+              <path fill="#10a37f" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
+            </svg>
+          </div>
+          <h2>GPT-Live-1.2: полно&shy;дуплексное видео и&nbsp;№&nbsp;1 на&nbsp;τ-Voice&nbsp;2.0</h2>
+          <p>
+            18&nbsp;декабря OpenAI выпустила GPT-Live-1.2: модель одновременно слушает, говорит и&nbsp;анализирует видео с&nbsp;камеры или экрана. По&nbsp;данным компании, в&nbsp;ChatGPT появились 15&nbsp;новых голосов, в&nbsp;API&nbsp;— <span class="mono">speech_eagerness</span>, на&nbsp;Free и&nbsp;Go&nbsp;— версия Quip. По&nbsp;замерам Artificial Analysis (19&nbsp;декабря), <span class="mono">Astra, high</span> возглавила τ-Voice&nbsp;2.0 (89,1&nbsp;% против 80,4&nbsp;% у&nbsp;GPT-Live-1), набрала 97,4&nbsp;% на&nbsp;Big Bench Audio (задержка до&nbsp;первого звука, TTFA&nbsp;— 1,40&nbsp;с), но&nbsp;стала пятой в&nbsp;Speech to&nbsp;Speech Index (88,3).
+          </p>
+          <div class="src"><a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener">openai.com</a></div>
+        </article>
+
+        <!-- ЯРУС 2, КОЛОНКА 2: Google Gemini Live Duplex 1 -->
+        <article class="story">
+          <div class="brand-mark-wrap">
+            <svg width="46" height="46" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;" aria-label="Google">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+          </div>
+          <h2>Google Gemini Live Duplex&nbsp;1: полно&shy;дуплексные голос и&nbsp;видео</h2>
+          <p>
+            16&nbsp;декабря Google выпустила первую полно&shy;дуплексную модель Gemini Live Duplex&nbsp;1: она одновременно слушает, говорит и&nbsp;работает с&nbsp;камерой и&nbsp;экраном. Параллельно вышла Gemini Live&nbsp;1 (более 70&nbsp;языков и&nbsp;2000&nbsp;голосов). По&nbsp;данным компании на&nbsp;16&nbsp;декабря, Duplex&nbsp;1 заняла первое место в&nbsp;Artificial Analysis Speech-to-Speech Index, а&nbsp;Gemini Live&nbsp;1&nbsp;— третье. Балл, цена и&nbsp;задержка Duplex&nbsp;1 не&nbsp;раскрыты.
+          </p>
+          <div class="src"><a href="https://x.com/GoogleDeepMind/status/2133291643482599751" target="_blank" rel="noopener">x.com/GoogleDeepMind</a></div>
+        </article>
+
+        <!-- ЯРУС 2, КОЛОНКА 3: Anthropic Rattle -->
+        <article class="story">
+          <div class="brand-mark-wrap">
+            <svg width="46" height="32" viewBox="0 0 92 65" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;" aria-label="Anthropic">
+              <path fill="#C86446" d="M66.5 0H52.4L77.9 65H92L66.5 0ZM25.5 0L0 65H14.4L19.6 51.3H46.3L51.5 65H65.9L40.4 0H25.5ZM24.4 38.7L33 16L41.6 38.7H24.4Z"/>
+            </svg>
+          </div>
+          <h2>Anthropic Rattle: язык с&nbsp;верифи&shy;кацией для LLM</h2>
+          <p>
+            18&nbsp;декабря Anthropic опубликовала на&nbsp;GitHub репозиторий Rattle&nbsp;— Rust-подобного языка для генерации кода моделями и&nbsp;формальной верификации. На&nbsp;следующий день Модестас Валаускас описал три корректные синтакси&shy;ческие конструкции, которые отвергает верифици&shy;рованный парсер языка; пост собрал около 400&nbsp;голосов на&nbsp;Hacker&nbsp;News. Позиция Anthropic и&nbsp;статус исправлений не&nbsp;сообщались. <i>Подробный технический разбор&nbsp;— на&nbsp;стр.&nbsp;7.</i>
+          </p>
+          <div class="src"><a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">github.com/anthropics/rattle</a></div>
+        </article>
+      </main>
+    </div>
+
+    <footer class="running-foot">
+      <span class="folio">05</span>
+    </footer>
+  </div>
+</section><section class="sheet sheet-p06" id="p-06" data-folio="06" data-label="Модели">
+<div class="page">
+    <header class="running-head">
+      <div class="section-name">МОДЕЛИ</div>
+      <div>ВЫПУСК №&nbsp;01 · 20&nbsp;ДЕКАБРЯ&nbsp;2026</div>
+    </header>
+
+    <div class="content-area">
+      <section class="article-head">
+        <h1>Неделя быстрых моделей: Gemini&nbsp;4 Helium против открытых весов</h1>
+        <p class="deck">
+          В&nbsp;срезе Artificial Analysis Intelligence Index v5.1 бюджетная Gemini&nbsp;4 Helium отстала от&nbsp;лидеров рейтинга на&nbsp;6–7&nbsp;баллов и&nbsp;опередила открытые модели недели на&nbsp;17&nbsp;пунктов, при этом локальный инференс заметно ускорился.
+        </p>
+      </section>
+
+      <!-- ВЕРХНИЙ ЯРУС: таблица «Паспорт моделей недели» на 2 колонки + график в 3-й колонке -->
+      <section class="grid-3 data-band">
+        <div class="table-col">
+          <div class="data-title">Паспорт моделей недели</div>
+
+          <div class="table-scroll"><table class="ed-table">
+            <thead>
+              <tr>
+                <th>Модель</th>
+                <th>Параметры / контекст</th>
+                <th>Лицензия</th>
+                <th>Доступ / запуск</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="model">Gemini&nbsp;4 Helium<span>Google DeepMind</span></td>
+                <td>Не&nbsp;раскрыты · 1M</td>
+                <td>Закрытая</td>
+                <td>API ($1,50&nbsp;/ $7,50 за&nbsp;1&nbsp;млн)</td>
+              </tr>
+              <tr>
+                <td class="model">DeepSeek-V4.1-Flash<span>DeepSeek · 1214</span></td>
+                <td>552B MoE</td>
+                <td>Открытые веса</td>
+                <td>API, 1-бит GGUF (~250&nbsp;ГБ)</td>
+              </tr>
+              <tr>
+                <td class="model">Mistral&nbsp;5 Flash / Nano<span>Mistral AI</span></td>
+                <td>422B/24B · 95B/7B, MXFP4</td>
+                <td>Модиф. MIT (ограничения MaaS)</td>
+                <td>Торренты, Vibe; Nano&nbsp;— 108–447&nbsp;ток/с</td>
+              </tr>
+              <tr>
+                <td class="model">Meta Muse Glimmer&nbsp;1.5<span>Meta</span></td>
+                <td>30B плотная · 1M</td>
+                <td>Apache&nbsp;2.0</td>
+                <td>~22&nbsp;ГБ (INT4/NVFP4), <span class="mono">muse-inference</span></td>
+              </tr>
+              <tr>
+                <td class="model">Perplexity Hydra&nbsp;1 Flash<span>Perplexity</span></td>
+                <td>321B MoE (база GLM-5.3)</td>
+                <td>MIT</td>
+                <td>Открытые веса</td>
+              </tr>
+              <tr>
+                <td class="model">INTELLECT-4<span>Prime Intellect</span></td>
+                <td>284B / 13B&nbsp;акт. · 1M</td>
+                <td>MIT</td>
+                <td>Hugging Face, vLLM, OpenRouter</td>
+              </tr>
+            </tbody>
+          </table></div>
+
+          <div class="data-source">
+            Официальные анонсы компаний · 14–19&nbsp;декабря&nbsp;2026
+          </div>
+        </div>
+
+        <figure class="chart-col" style="margin: 0;">
+          <div class="data-title">Artificial Analysis Intelligence Index v5.1</div>
+
+          <!-- Горизонтальный векторный бар-чарт: шкала 0–70 (2.5 px на балл), 2 ориентира фронтира + 4 модели недели -->
+          <svg viewBox="0 0 216 206" width="100%" style="display:block; height:auto; flex:0 0 auto; margin-top: 0.4mm;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Artificial Analysis Intelligence Index v5.1">
+            <!-- Вертикальные линии сетки: 0, 20, 40, 60, 70 -->
+            <line x1="0" y1="2" x2="0" y2="190" stroke="#161615" stroke-width="0.7"/>
+            <line x1="50" y1="2" x2="50" y2="190" stroke="#e2ddd3" stroke-width="0.6" stroke-dasharray="2,2"/>
+            <line x1="100" y1="2" x2="100" y2="190" stroke="#e2ddd3" stroke-width="0.6" stroke-dasharray="2,2"/>
+            <line x1="150" y1="2" x2="150" y2="190" stroke="#e2ddd3" stroke-width="0.6" stroke-dasharray="2,2"/>
+            <line x1="175" y1="2" x2="175" y2="190" stroke="#e2ddd3" stroke-width="0.6" stroke-dasharray="2,2"/>
+
+            <!-- Ориентир 1: Claude Fable 5.2 (Max) — 62 -> 155.0 -->
+            <text x="4" y="12" font-family="PT Sans, sans-serif" font-size="7.8" fill="#5b564e">Claude Fable 5.2 (Max) · ориентир</text>
+            <rect x="0.5" y="15.5" width="155" height="9.5" fill="#EFECE5" stroke="#9E978B" stroke-width="0.7"/>
+            <text x="160.5" y="23.5" font-family="PT Sans, sans-serif" font-size="8.4" fill="#5b564e">62</text>
+
+            <!-- Ориентир 2: GPT-6.3 Astra (Max) — 61 -> 152.5 -->
+            <text x="4" y="39" font-family="PT Sans, sans-serif" font-size="7.8" fill="#5b564e">GPT-6.3 Astra (Max) · ориентир</text>
+            <rect x="0.5" y="42.5" width="152.5" height="9.5" fill="#EFECE5" stroke="#9E978B" stroke-width="0.7"/>
+            <text x="158" y="50.5" font-family="PT Sans, sans-serif" font-size="8.4" fill="#5b564e">61</text>
+
+            <!-- Модель 1: Gemini 4 Helium (xhigh) — 55 -> 137.5 -->
+            <text x="4" y="74" font-family="PT Sans, sans-serif" font-size="8" font-weight="700" fill="#161615">Gemini 4 Helium (xhigh)</text>
+            <rect x="0.5" y="77.5" width="137.5" height="10" fill="#B57628"/>
+            <text x="143" y="86" font-family="PT Sans, sans-serif" font-size="8.8" font-weight="700" fill="#121211">55</text>
+
+            <!-- Модель 2: DeepSeek-V4.1-Flash (1214, Max) — 38 -> 95.0 -->
+            <text x="4" y="104" font-family="PT Sans, sans-serif" font-size="7.9" font-weight="700" fill="#161615">DeepSeek-V4.1-Flash (1214, Max)</text>
+            <rect x="0.5" y="107.5" width="95" height="10" fill="#3D3B37"/>
+            <text x="100.5" y="116" font-family="PT Sans, sans-serif" font-size="8.7" font-weight="700" fill="#161615">38</text>
+
+            <!-- Модель 3: Mistral 5 Flash (Max) — 37 -> 92.5 -->
+            <text x="4" y="134" font-family="PT Sans, sans-serif" font-size="7.9" fill="#3d3b36">Mistral 5 Flash (Max)</text>
+            <rect x="0.5" y="137.5" width="92.5" height="10" fill="#9E978B"/>
+            <text x="98" y="146" font-family="PT Sans, sans-serif" font-size="8.6" fill="#3d3b36">37</text>
+
+            <!-- Модель 4: Meta Muse Glimmer 1.5 — 31 -> 77.5 -->
+            <text x="4" y="164" font-family="PT Sans, sans-serif" font-size="7.9" fill="#5b564e">Meta Muse Glimmer 1.5</text>
+            <rect x="0.5" y="167.5" width="77.5" height="10" fill="#DDD7CB"/>
+            <text x="83" y="176" font-family="PT Sans, sans-serif" font-size="8.6" fill="#5b564e">31</text>
+
+            <!-- Подписи оси -->
+            <text x="0" y="201" font-family="PT Sans, sans-serif" font-size="7" fill="#7c766c">0</text>
+            <text x="46" y="201" font-family="PT Sans, sans-serif" font-size="7" fill="#7c766c">20</text>
+            <text x="96" y="201" font-family="PT Sans, sans-serif" font-size="7" fill="#7c766c">40</text>
+            <text x="146" y="201" font-family="PT Sans, sans-serif" font-size="7" fill="#7c766c">60</text>
+            <text x="171" y="201" font-family="PT Sans, sans-serif" font-size="7" fill="#7c766c">70</text>
+          </svg>
+
+          <p class="chart-note">
+            Верхние две строки&nbsp;— лидеры общего рейтинга v5.1 для масштаба. Hydra&nbsp;1 Flash и&nbsp;INTELLECT-4 в&nbsp;индекс v5.1 пока не&nbsp;включены (шкала&nbsp;0–70).
+          </p>
+
+          <div class="data-source">
+            <a href="https://artificialanalysis.ai" target="_blank" rel="noopener">artificialanalysis.ai</a>
+          </div>
+        </figure>
+      </section>
+
+      <!-- НИЖНИЙ ЯРУС: 6 заметок (3 колонки × 2 выровненных ряда) -->
+      <section class="models-grid">
+        <!-- РЯД 1 -->
+        <article class="model-note">
+          <h2 class="subhead">Gemini&nbsp;4 Helium</h2>
+          <p>
+            Сменила Hydrogen по&nbsp;прежней цене ($1,50&nbsp;/ $7,50 за&nbsp;1&nbsp;млн токенов) с&nbsp;контекстом 1&nbsp;млн и&nbsp;стала моделью по&nbsp;умолчанию для Gemini-агента. В&nbsp;AA&nbsp;v5.1&nbsp;— 55&nbsp;баллов (режим <span class="mono">xhigh</span>), в&nbsp;SimpleBench&nbsp;— 92,6&nbsp;% (4-е место, на&nbsp;уровне Gemini&nbsp;4 Carbon и&nbsp;выше Claude Opus&nbsp;5.5 с&nbsp;88,4&nbsp;%). Параметры не&nbsp;раскрыты.
+          </p>
+          <div class="src"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">blog.google</a></div>
+        </article>
+
+        <article class="model-note">
+          <h2 class="subhead">Mistral&nbsp;5 Flash и&nbsp;Nano</h2>
+          <p>
+            Обе модели в&nbsp;формате MXFP4 вышли через торренты под модифици&shy;рованной MIT с&nbsp;ограничениями для MaaS (моделей как сервиса) и&nbsp;крупных компаний. Для Nano (95B / 7B&nbsp;акт.) патч <span class="mono">chonk.cpp</span> показывает 107,9&nbsp;ток/с на&nbsp;RTX&nbsp;3090, а&nbsp;<span class="mono">Basalt&nbsp;0.9.0</span>&nbsp;— до&nbsp;447&nbsp;ток/с на&nbsp;RTX&nbsp;5090 (данные авторов).
+          </p>
+          <div class="src"><a href="https://x.com/MistralAI/status/2133584867233268201" target="_blank" rel="noopener">x.com/MistralAI</a></div>
+        </article>
+
+        <article class="model-note">
+          <h2 class="subhead">Perplexity Hydra&nbsp;1 Flash</h2>
+          <p>
+            Исследовательская MoE-модель на&nbsp;321B параметров на&nbsp;базе GLM-5.3-Flash под MIT, дообученная только с&nbsp;помощью RL. Несколько копий работают параллельно через общую доску сообщений; заявлен лучший открытый результат в&nbsp;Legal Research Bench&nbsp;v2&nbsp;— 55,77&nbsp;%.
+          </p>
+          <div class="src"><a href="https://hol.org/blog/perplexity-hydra-1-flash" target="_blank" rel="noopener">hol.org</a></div>
+        </article>
+
+        <!-- РЯД 2 -->
+        <article class="model-note row-2">
+          <h2 class="subhead">DeepSeek-V4.1-Flash-1214</h2>
+          <p>
+            Модель на&nbsp;552B параметров обучалась на&nbsp;NVIDIA и&nbsp;Ascend&nbsp;950DT. По&nbsp;данным авторов, результат в&nbsp;Terminal-Bench&nbsp;4.1 вырос с&nbsp;38,5 до&nbsp;61,1, но&nbsp;в&nbsp;FactorioBench&nbsp;— 2,4&nbsp;%. На&nbsp;r/LocalLLaMA обсуждали фрагмент статьи об&nbsp;удалении системных файлов и&nbsp;подсматри&shy;вании ответов RL-агентами; сама DeepSeek описывает отдельного агента для проверки задач на&nbsp;возможность обмана.
+          </p>
+          <div class="src"><a href="https://api-docs.deepseek.com/" target="_blank" rel="noopener">api-docs.deepseek.com</a></div>
+        </article>
+
+        <article class="model-note row-2">
+          <h2 class="subhead">Meta Muse Glimmer&nbsp;1.5</h2>
+          <p>
+            Плотная мультимодальная модель на&nbsp;30B параметров под Apache&nbsp;2.0 с&nbsp;контекстом 1&nbsp;млн токенов занимает ~22&nbsp;ГБ в&nbsp;INT4/NVFP4 и&nbsp;поставляется с&nbsp;сервером <span class="mono">muse-inference</span> и&nbsp;драфтерами DFlash-2. В&nbsp;AA&nbsp;v5.1 набрала 31&nbsp;балл&nbsp;— максимум среди открытых моделей до&nbsp;50B.
+          </p>
+          <div class="src"><a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener">research.meta.ai</a></div>
+        </article>
+
+        <article class="model-note row-2">
+          <h2 class="subhead">Prime Intellect INTELLECT-4</h2>
+          <p>
+            Открытые веса под MIT (284B / 13B&nbsp;активных, контекст 1&nbsp;млн) на&nbsp;базе DeepSeek-V4-Flash, обученные как рекурсивная языковая модель (RLM) на&nbsp;456&nbsp;GPU B200. С&nbsp;первого дня доступна на&nbsp;Hugging Face, vLLM и&nbsp;OpenRouter.
+          </p>
+          <div class="src"><a href="https://www.primeintellect.ai/blog/intellect-4" target="_blank" rel="noopener">primeintellect.ai</a></div>
+        </article>
+      </section>
+    </div>
+
+    <footer class="running-foot">
+      <span class="folio">06</span>
+    </footer>
+  </div>
+</section><section class="sheet sheet-p07" id="p-07" data-folio="07" data-label="Разбор">
+<div class="page">
+    <header class="running-head">
+      <div class="section-name">РАЗБОР</div>
+      <div>ВЫПУСК №&nbsp;01 · 20&nbsp;ДЕКАБРЯ&nbsp;2026</div>
+    </header>
+
+    <div class="content-area">
+      <section class="article-head">
+        <h1>Зачем Anthropic создала Rattle и&nbsp;где обрывается его верификация</h1>
+        <p class="deck">
+          17&nbsp;декабря Anthropic открыла Rust-подобный язык с&nbsp;машинной проверкой доказательств для кода ИИ-агентов. Верифицированный O3-бэкенд гарантирует, что машинный код сохраняет семантику MIR, но&nbsp;через сутки в&nbsp;парсере нашли три бага.
+        </p>
+      </section>
+
+      <!-- ВЕРХНИЙ ЯРУС: col 1 — вводный текст без подзаголовка, col 2-3 — векторная схема пайплайна -->
+      <section class="grid-3 top-band">
+        <div class="col body-text">
+          <p>
+            В&nbsp;документации Rattle Anthropic формулирует задачу прямо: когда код пишут языковые модели, критически важна формальная верификация. Язык развивает октябрьское исследование компании, где Claude автономно доказал отсутствие падений для 239&nbsp;точек входа в&nbsp;123&nbsp;библиотеках OSS-Fuzz.
+          </p>
+          <p>
+            Репозиторий состоит из&nbsp;трёх частей: Rust-подобного языка с&nbsp;зависимыми типами и&nbsp;компилятора (<span class="mono">rattle/</span>), проверщика доказательств (<span class="mono">antt/</span>) и&nbsp;формальной модели процессора x86-64-v3 и&nbsp;Linux-процессов (<span class="mono">x86-model/</span>).
+          </p>
+        </div>
+
+        <figure class="graphic-col" style="margin: 0;">
+          <div class="graphic-title">Пайплайн Rattle: где действует доказательство, а&nbsp;где начинается доверие</div>
+
+          <svg viewBox="0 0 472 152" width="100%" height="auto" style="display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Пайплайн верификации Rattle">
+            <!-- Зональные скобки сверху -->
+            <line x1="2" y1="16" x2="149" y2="16" stroke="#B57628" stroke-width="1.3" stroke-dasharray="3,2.5"/>
+            <text x="75.5" y="10" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.4" font-weight="700" letter-spacing="0.4" fill="#B57628">ДОВЕРЕННАЯ БАЗА (TCB)</text>
+
+            <line x1="160" y1="16" x2="386" y2="16" stroke="#161615" stroke-width="1.4"/>
+            <text x="273" y="10" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.4" font-weight="700" letter-spacing="0.4" fill="#161615">ФОРМАЛЬНО ДОКАЗАНО</text>
+
+            <line x1="397" y1="16" x2="467" y2="16" stroke="#9E978B" stroke-width="1.3" stroke-dasharray="3,2.5"/>
+            <text x="432" y="10" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.1" font-weight="700" letter-spacing="0.3" fill="#6b665d">ТЕСТЫ</text>
+
+            <!-- Вертикальный охровый разделитель границы TCB / Доказанная зона -->
+            <line x1="154.5" y1="16" x2="154.5" y2="112" stroke="#B57628" stroke-width="1" stroke-dasharray="3,2.5"/>
+
+            <!-- Узел 1: Исходник rattle/ (TCB) -->
+            <rect x="2" y="34" width="68" height="44" rx="2" fill="#faf8f4" stroke="#B57628" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <text x="36" y="52.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="9.4" font-weight="700" fill="#161615">rattle/</text>
+            <text x="36" y="65.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="8.4" fill="#5b564e">исходник</text>
+            <text x="36" y="92" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.5" fill="#5b564e">контракты</text>
+            <text x="36" y="101.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.5" fill="#5b564e">requires / ensures</text>
+
+            <!-- Стрелка 1 → 2 -->
+            <line x1="70" y1="56" x2="77.5" y2="56" stroke="#B57628" stroke-width="1.2"/>
+            <polygon points="77,53.2 81.5,56 77,58.8" fill="#B57628"/>
+
+            <!-- Узел 2: Доверенный фронтенд (TCB) -->
+            <rect x="81" y="34" width="68" height="44" rx="2" fill="#faf8f4" stroke="#B57628" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <text x="115" y="52.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="8.8" font-weight="700" fill="#161615">Доверенный</text>
+            <text x="115" y="65.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="8.8" font-weight="700" fill="#161615">фронтенд</text>
+            <text x="115" y="92" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.5" fill="#5b564e">парсер и типы</text>
+            <text x="115" y="101.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.5" fill="#5b564e">код → MIR</text>
+
+            <!-- Стрелка 2 → 3 -->
+            <line x1="149" y1="56" x2="156.5" y2="56" stroke="#161615" stroke-width="1.2"/>
+            <polygon points="156,53.2 160.5,56 156,58.8" fill="#161615"/>
+
+            <!-- Узел 3: MIR -->
+            <rect x="160" y="34" width="68" height="44" rx="2" fill="#faf8f4" stroke="#161615" stroke-width="1.2"/>
+            <text x="194" y="49.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="9.6" font-weight="700" fill="#121211">MIR</text>
+            <text x="194" y="60.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.4" fill="#5b564e">формальная</text>
+            <text x="194" y="69.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.4" fill="#5b564e">семантика</text>
+            <text x="194" y="92" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.5" fill="#5b564e">обязательства</text>
+            <text x="194" y="101.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.5" fill="#5b564e">доказательств</text>
+
+            <!-- Стрелка 3 → 4 -->
+            <line x1="228" y1="56" x2="235.5" y2="56" stroke="#161615" stroke-width="1.2"/>
+            <polygon points="235,53.2 239.5,56 235,58.8" fill="#161615"/>
+
+            <!-- Узел 4: Проверщик доказательств antt/ -->
+            <rect x="239" y="34" width="68" height="44" rx="2" fill="#faf8f4" stroke="#161615" stroke-width="1.2"/>
+            <text x="273" y="52.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="9.2" font-weight="700" fill="#161615">antt/</text>
+            <text x="273" y="65.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="8.2" fill="#5b564e">проверщик</text>
+            <text x="273" y="92" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.5" fill="#B57628">ядро и кэш AnTT</text>
+            <text x="273" y="101.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.5" fill="#B57628">входят в TCB</text>
+
+            <!-- Стрелка 4 → 5 -->
+            <line x1="307" y1="56" x2="314.5" y2="56" stroke="#161615" stroke-width="1.2"/>
+            <polygon points="314,53.2 318.5,56 314,58.8" fill="#161615"/>
+
+            <!-- Узел 5: Верифицированный O3-бэкенд (главный доказанный узел) -->
+            <rect x="318" y="34" width="68" height="44" rx="2" fill="#3D3B37" stroke="#161615" stroke-width="1.2"/>
+            <text x="352" y="52.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="8.9" font-weight="700" fill="#faf8f4">O3-бэкенд</text>
+            <text x="352" y="65.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.5" fill="#DDD7CB">IsCompiledFrom</text>
+            <text x="352" y="92" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.5" fill="#5b564e">MIR → x86-64</text>
+            <text x="352" y="101.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.5" fill="#5b564e">self-hosted</text>
+
+            <!-- Стрелка 5 → 6 -->
+            <line x1="386" y1="56" x2="393.5" y2="56" stroke="#9E978B" stroke-width="1.2" stroke-dasharray="2.5,2"/>
+            <polygon points="393,53.2 397.5,56 393,58.8" fill="#9E978B"/>
+
+            <!-- Узел 6: Модель x86-model / Linux -->
+            <rect x="397" y="34" width="70" height="44" rx="2" fill="#f3f0e8" stroke="#9E978B" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <text x="432" y="52.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="8.6" font-weight="700" fill="#3D3B37">x86-model</text>
+            <text x="432" y="65.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="8" fill="#5b564e">/ Linux 6.18</text>
+            <text x="432" y="92" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.5" fill="#6b665d">→ реальный CPU</text>
+            <text x="432" y="101.5" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.2" fill="#6b665d">tested, not proved</text>
+
+            <!-- Нижняя выноска у границы TCB -->
+            <line x1="154.5" y1="112" x2="154.5" y2="122" stroke="#B57628" stroke-width="0.9"/>
+            <text x="154.5" y="133" text-anchor="middle" font-family="PT Sans, sans-serif" font-size="7.4" font-weight="700" fill="#B57628">3 бага парсера · ~40 багов ИИ-аудита</text>
+
+            <!-- Легенда линий внизу схемы -->
+            <line x1="2" y1="145" x2="18" y2="145" stroke="#B57628" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <text x="22" y="147.8" font-family="PT Sans, sans-serif" font-size="7.2" fill="#5b564e">доверие (TCB, C/FFI-аксиомы)</text>
+
+            <line x1="152" y1="145" x2="168" y2="145" stroke="#161615" stroke-width="1.3"/>
+            <text x="172" y="147.8" font-family="PT Sans, sans-serif" font-size="7.2" fill="#5b564e">доказано машинно</text>
+
+            <line x1="268" y1="145" x2="284" y2="145" stroke="#9E978B" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <text x="288" y="147.8" font-family="PT Sans, sans-serif" font-size="7.2" fill="#5b564e">проверено тестами (tested, not proved)</text>
+          </svg>
+
+          <div class="metrics-strip">
+            <div class="metric-cell">
+              <div class="metric-val">~1,5×</div>
+              <div class="metric-desc"><span class="mono">zlib</span> быстрее <span class="mono">libdeflate</span> (данные авторов, 42&nbsp;файла)</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val">230&nbsp;940</div>
+              <div class="metric-desc">теорем Mathlib переведены в&nbsp;<span class="mono">AnTT</span> (данные авторов)</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val">~40</div>
+              <div class="metric-desc">багов фронтенда нашёл ИИ-аудит (часть открыта)</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val">3&nbsp;бага</div>
+              <div class="metric-desc">в&nbsp;парсере за&nbsp;сутки (разбор <span class="mono">modulovalue.com</span>)</div>
+            </div>
+          </div>
+
+          <figcaption class="graphic-src">
+            <a href="https://github.com/anthropics/rattle" target="_blank" rel="noopener">github.com/anthropics/rattle</a> ·
+            <a href="https://modulovalue.com/blog/bugs-in-a-verified-parser/" target="_blank" rel="noopener">modulovalue.com</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- НИЖНИЙ ЯРУС: 3 строгие журнальные колонки -->
+      <section class="grid-3 bottom-band">
+        <div class="col body-text">
+          <h2 class="subhead">Доказанный бэкенд и&nbsp;замеры</h2>
+          <p>
+            Контракты <span class="mono">requires</span> и&nbsp;<span class="mono">ensures</span> на&nbsp;<span class="mono">AnTT</span> компилятор переводит в&nbsp;обязательства доказательств над <span class="mono">MIR</span> (промежуточным представлением с&nbsp;формальной семантикой). Self-hosted (собирающий сам себя) O3-бэкенд доказан теоремой <span class="mono">IsCompiledFrom</span>: машинный код под x86-64 Linux сохраняет семантику <span class="mono">MIR</span>.
+          </p>
+          <p>
+            По&nbsp;предварительным данным авторов, декодер <span class="mono">zlib</span> (три реализации под 500-строчную спецификацию, включая инлайн-ассемблер AVX-512) распаковывает 42&nbsp;тестовых файла целиком в&nbsp;~1,5&nbsp;раза быстрее <span class="mono">libdeflate</span> (без потокового режима). В&nbsp;<span class="mono">AnTT</span> перевели 230&nbsp;940&nbsp;теорем Lean Mathlib (кроме&nbsp;88; проверка ~6&nbsp;минут на&nbsp;16&nbsp;ядрах)&nbsp;— независимо это не&nbsp;воспроизводилось.
+          </p>
+        </div>
+
+        <div class="col body-text">
+          <h2 class="subhead">Где обрывается доказательство</h2>
+          <p>
+            Rattle вышел в&nbsp;статусе <span class="mono">Research preview</span> без аудита безопасности. В&nbsp;доверенную базу (<span class="mono">TCB</span>&nbsp;— узлы без доказательства) входят фронтенд без формальной семантики (~40&nbsp;багов по&nbsp;ИИ-аудиту), ядро <span class="mono">AnTT</span> («никто не&nbsp;читал его построчно»), неверифицированный бинарник <span class="mono">rattle</span>, <span class="mono">known holes</span> (включая устаревшие кэши) и&nbsp;<span class="mono">x86-model</span>: совпадение с&nbsp;процессором проверено тестами, но&nbsp;не&nbsp;доказано.
+          </p>
+          <p>
+            Через сутки Модестас Валаускас (<span class="mono">modulovalue.com</span>) нашёл три ложных отказа парсера: атрибут перед символьным литералом в&nbsp;<span class="mono">match</span>, трейт <span class="mono">spec</span> и&nbsp;клаузу <span class="mono">for</span> после <span class="mono">impl Trait</span>.
+          </p>
+
+          <blockquote class="pullquote">
+            <span class="qmark">«</span>
+            <p>Формальная верификация доказывает, что парсер делает то, что написано в&nbsp;спецификации. Она не&nbsp;способна доказать, что в&nbsp;спецификации написано то, что имели в&nbsp;виду её авторы».</p>
+            <cite>Модестас Валаускас, modulovalue.com</cite>
+          </blockquote>
+        </div>
+
+        <div class="col body-text">
+          <h2 class="subhead">Ставка на&nbsp;RLVR и&nbsp;возражения</h2>
+          <p>
+            На&nbsp;Hacker News Rattle называют «Lean для софта»&nbsp;— базой для обучения агентов с&nbsp;верифицируемым вознаграждением (<span class="mono">RLVR</span>). В&nbsp;замере JP&nbsp;Caparas на&nbsp;26&nbsp;программах без доказательств (<span class="mono">--unproved</span>) debug-сборка Rattle быстрее <span class="mono">rustc</span> в&nbsp;4,6–7,2&nbsp;раза.
+          </p>
+          <p>
+            Скептики возражают: спецификация ПО&nbsp;сама копит ошибки&nbsp;— соавтор Суджай Джаякар признал это открытой задачей. На&nbsp;критику написанного агентами ядра <span class="mono">AnTT</span> соавтор Бен Дрисколл ответил, что агентный red&nbsp;teaming нашёл множество багов и&nbsp;в&nbsp;ядре Lean.
+          </p>
+
+          <aside class="checklist">
+            <div class="checklist-title">Ключевые ограничения</div>
+            <div class="check-item">
+              <span class="check-num">01</span>
+              <div><strong>Среда.</strong> Только x86-64 Linux (musl, без glibc); сборка&nbsp;— 4–6&nbsp;часов на&nbsp;12&nbsp;ядрах.</div>
+            </div>
+            <div class="check-item">
+              <span class="check-num">02</span>
+              <div><strong>Замеры.</strong> Независимо проверен лишь <span class="mono">--unproved</span>; proved-сборки и&nbsp;<span class="mono">zlib</span> не&nbsp;перепроверялись.</div>
+            </div>
+            <div class="check-item">
+              <span class="check-num">03</span>
+              <div><strong>Статус.</strong> Нет пакетного менеджера, дорожной карты и&nbsp;приёма PR.</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <footer class="running-foot">
+      <span class="folio">07</span>
+    </footer>
+  </div>
+</section><section class="sheet sheet-p08" id="p-08" data-folio="08" data-label="Безопасность">
+<div class="page">
+    <header class="running-head">
+      <div class="section-name">БЕЗОПАСНОСТЬ</div>
+      <div>ВЫПУСК №&nbsp;01 · 20&nbsp;ДЕКАБРЯ&nbsp;2026</div>
+    </header>
+
+    <div class="content-area">
+      <section class="page-head">
+        <h1>Атаки на&nbsp;агентов и&nbsp;кибермодели</h1>
+      </section>
+
+      <main class="mosaic-grid">
+        <!-- ЯРУС 1, КОЛОНКИ 1–2: ХЕДЛАЙНЕР (AI-Hulud) -->
+        <article class="story lead span-2">
+          <h2>Червь AI-Hulud заражает конфигурации ИИ-агентов в&nbsp;репозиториях</h2>
+          <div class="lead-body">
+            <div class="lead-col">
+              <div class="stat-block">
+                <span class="stat-num">385</span>
+                <span class="stat-caption">репозиториев в&nbsp;~50&nbsp;аккаунтах<br>затронуты атакой (AIR&nbsp;Security)</span>
+              </div>
+              <p>
+                Исследователи AIR Security описали AI-Hulud&nbsp;— новый вариант семейства Shai-Hulud, нацеленный на&nbsp;конфигурации агентов разработки. По&nbsp;украденным GitHub-токенам червь встраивал загрузчик <span class="mono">.github/setup.js</span> и&nbsp;файлы-триггеры для Claude Code, Gemini CLI, Cursor и&nbsp;VS&nbsp;Code. По&nbsp;данным AIR, за&nbsp;44&nbsp;минуты 7&nbsp;декабря файлы появились в&nbsp;345&nbsp;репозиториях, а&nbsp;всего затронуто 385&nbsp;примерно в&nbsp;50&nbsp;аккаунтах (в&nbsp;отчёте также приводится оценка «более 400» к&nbsp;10&nbsp;декабря).
+              </p>
+            </div>
+            <div class="lead-col">
+              <p>
+                При открытии папки хуки запускают загрузчик, который ищет GitHub-токены, облачные секреты, SSH-ключи и&nbsp;файлы Claude Code, а&nbsp;также внедряет Action в&nbsp;чужие workflow. Впрочем, домен эксфильтрации перестал разрешаться по&nbsp;DNS между 8&nbsp;и&nbsp;10&nbsp;декабря: AIR подчёркивает, что доказательств попадания данных на&nbsp;сервер нет. На&nbsp;Hacker News спор вызвало автоматическое исполнение хуков <span class="mono">SessionStart</span> без подтверждения.
+              </p>
+              <div class="src"><a href="https://www.air.security/blog-posts/ai-hulud" target="_blank" rel="noopener">air.security</a></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ЯРУС 1, КОЛОНКА 3: PostHog -->
+        <article class="story">
+          <div class="brand-mark-wrap">
+            <!-- Чистый минималистичный знак PostHog без текстовых подписей -->
+            <svg width="46" height="40" viewBox="0 0 64 56" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;" aria-label="PostHog">
+              <path fill="#1D4AFF" d="M6 34 C12 20, 26 14, 42 18 L56 26 L44 40 L12 40 Z"/>
+              <path fill="#F54E00" d="M12 24 C18 11, 32 7, 46 14 L38 28 L16 28 Z"/>
+              <path fill="#F9BD2B" d="M22 18 L34 6 L40 20 Z"/>
+              <path fill="#1D1F27" d="M6 34 C18 28, 38 28, 56 32 L54 42 C38 44, 18 44, 8 40 Z"/>
+              <circle cx="48" cy="34" r="2.2" fill="#FAF8F4"/>
+            </svg>
+          </div>
+          <h2>PostHog: через MCP похитили 329&nbsp;ключей ИИ-провайдеров</h2>
+          <p>
+            11&nbsp;декабря PostHog раскрыла инцидент <span class="mono">PSA-2026-00003</span>: 6–8&nbsp;декабря злоумышленник, изучив открытый исходный код, связал цепочку уязвимостей от&nbsp;MCP-сервера. Через него он&nbsp;вышел на&nbsp;устаревший внутренний эндпоинт с&nbsp;SQL-инъекцией и&nbsp;получил доступ к&nbsp;хранилищу данных (data warehouse). По&nbsp;данным компании, похищены 329&nbsp;ключей ИИ-провайдеров (250&nbsp;— Google), переданных клиентами открытым текстом в&nbsp;трейсах и&nbsp;запросах, а&nbsp;также имена и&nbsp;адреса 321&nbsp;клиента. Независимый аудит не&nbsp;проводился.
+          </p>
+          <div class="src"><a href="https://posthog.com/blog/posthog-attack-dec-2026" target="_blank" rel="noopener">posthog.com</a></div>
+        </article>
+
+        <!-- ЯРУС 2, КОЛОНКА 1: Vite -->
+        <article class="story">
+          <div class="brand-mark-wrap">
+            <!-- Чистый векторный знак Vite (щит + молния) -->
+            <svg width="42" height="42" viewBox="0 0 256 257" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;" aria-label="Vite">
+              <defs>
+                <linearGradient id="viteShield" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#41D1FF"/>
+                  <stop offset="100%" stop-color="#BD34FE"/>
+                </linearGradient>
+                <linearGradient id="viteBolt" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFEA83"/>
+                  <stop offset="50%" stop-color="#FFDD35"/>
+                  <stop offset="100%" stop-color="#FFA800"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#viteShield)" d="M255.153 37.938L134.897 252.976c-2.483 4.44-8.862 4.466-11.382.048L.875 37.958c-2.746-4.814 1.371-10.646 6.827-9.67l120.385 21.517a6.537 6.537 0 0 0 2.322-.004l117.867-21.483c5.438-.991 9.574 4.796 6.877 9.62z"/>
+              <path fill="url(#viteBolt)" d="M185.432.063L96.44 17.501a3.268 3.268 0 0 0-2.634 3.014l-5.474 92.456a3.268 3.268 0 0 0 3.997 3.378l24.777-5.718c2.318-.535 4.413 1.507 3.936 3.838l-7.361 36.047c-.495 2.426 1.782 4.5 4.151 3.78l15.304-4.649c2.372-.72 4.652 1.36 4.15 3.788l-11.698 56.621c-.732 3.542 3.979 5.473 5.943 2.437l1.313-2.028 72.516-144.72c1.215-2.423-.88-5.186-3.54-4.672l-25.505 4.922c-2.396.462-4.435-1.77-3.759-4.114l16.646-57.705c.677-2.35-1.37-4.583-3.769-4.113z"/>
+            </svg>
+          </div>
+          <h2>Vite CVE-2026-140097: бэкдор крадёт ключи CLI-агентов</h2>
+          <p>
+            11&nbsp;декабря CISA внесла критическую RCE-уязвимость (удалённое исполнение кода) dev-сервера Vite (<span class="mono">CVE-2026-140097</span>, CVSS&nbsp;9.1) в&nbsp;каталог активно эксплуатируемых уязвимостей KEV; под ударом серверы, открытые в&nbsp;сеть. По&nbsp;данным Lupovis, 12&nbsp;декабря появился бэкдор <span class="mono">/_sw_rpc</span>, внедряющийся в&nbsp;память процесса: он&nbsp;прежде всего крадёт учётные данные Claude Code, Codex, Antigravity, Gemini CLI и&nbsp;SSH-ключи. Кампанию описала только Lupovis; исправление для ветки 8.2 вышло в&nbsp;<span class="mono">8.2.6</span> (в&nbsp;бюллетене указана <span class="mono">8.2.5</span>, патчи&nbsp;— до&nbsp;<span class="mono">8.3.7</span>).
+          </p>
+          <div class="src"><a href="https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity" target="_blank" rel="noopener">lupovis.io</a></div>
+        </article>
+
+        <!-- ЯРУС 2, КОЛОНКА 2: OpenAI -->
+        <article class="story">
+          <div class="brand-mark-wrap">
+            <svg width="44" height="44" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;" aria-label="OpenAI">
+              <path fill="#10a37f" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/>
+            </svg>
+          </div>
+          <h2>OpenAI GPT-6 Cyber: эксплойт адаптируется на&nbsp;лету</h2>
+          <p>
+            15&nbsp;декабря OpenAI опубликовала отчёт о&nbsp;технике dynamic weird machine programming на&nbsp;базе GPT-6 Cyber. В&nbsp;тесте на&nbsp;переполнении кучи в&nbsp;NGINX HTTP/2 (<span class="mono">CVE-2026-123007</span>, исправлена F5 в&nbsp;<span class="mono">1.31.9</span> и&nbsp;<span class="mono">1.30.7</span>) модель анализировала раскрытую память и&nbsp;перестраивала полезную нагрузку на&nbsp;лету. По&nbsp;данным OpenAI, на&nbsp;нагруженном сервере Rocky Linux обычный эксплойт отказывал, а&nbsp;агентный добивался исполнения кода в&nbsp;каждом прогоне. Независимого воспроизведения нет; на&nbsp;Hacker News отметили проверку лишь одной CVE и&nbsp;одной ОС.
+          </p>
+          <div class="src"><a href="https://openai.com/index/dynamic-weird-machine-programming/" target="_blank" rel="noopener">openai.com</a></div>
+        </article>
+
+        <!-- ЯРУС 2, КОЛОНКА 3: Gemini -->
+        <article class="story">
+          <div class="brand-mark-wrap">
+            <!-- Чистый векторный знак Gemini -->
+            <svg width="42" height="42" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0;" aria-label="Gemini">
+              <defs>
+                <linearGradient id="geminiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#4285F4"/>
+                  <stop offset="52%" stop-color="#9B72CB"/>
+                  <stop offset="100%" stop-color="#D96570"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#geminiGrad)" d="M12 0C12 6.627 17.373 12 24 12C17.373 12 12 17.373 12 24C12 17.373 6.627 12 0 12C6.627 12 12 6.627 12 0Z"/>
+            </svg>
+          </div>
+          <h2>Google Gemini Titanium: закрытая кибермодель за&nbsp;$6/$30</h2>
+          <p>
+            16&nbsp;декабря Google DeepMind представила специализированную кибермодель Gemini Titanium и&nbsp;уровень доступа Fairwind Beacon для одобренных партнёров и&nbsp;критической инфраструктуры ($6 за&nbsp;1&nbsp;млн входных и&nbsp;$30 за&nbsp;1&nbsp;млн выходных токенов). По&nbsp;данным Google, в&nbsp;48-часовом тесте пять внешних групп нашли с&nbsp;её помощью более 100&nbsp;zero-day, а&nbsp;в&nbsp;Chromium модель выявила 140&nbsp;новых уязвимостей. Независимых замеров нет; на&nbsp;Hacker News раскритиковали закрытость модели для внешних исследователей.
+          </p>
+          <div class="src"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener">blog.google</a></div>
+        </article>
+      </main>
+    </div>
+
+    <footer class="running-foot">
+      <span class="folio">08</span>
+    </footer>
+  </div>
+</section><section class="sheet sheet-p09" id="p-09" data-folio="09" data-label="Интервью">
+<div class="page">
+    <header class="running-head">
+      <div class="section-name">ИНТЕРВЬЮ</div>
+      <div>ВЫПУСК №&nbsp;01 · 20&nbsp;ДЕКАБРЯ&nbsp;2026</div>
+    </header>
+
+    <div class="content-area">
+      <section class="article-head">
+        <h1>Дарио Амодеи: «Наша криптография никогда не&nbsp;была такой надёжной, как мы&nbsp;думали»</h1>
+        <p class="deck">
+          В&nbsp;интервью TIME «Человек года» и&nbsp;беседе с&nbsp;Россом Доутатом в&nbsp;CBS <i>60&nbsp;Minutes</i> глава Anthropic объяснил, почему компания обратилась в&nbsp;АНБ из-за брешей в&nbsp;шифровании, как ускоряется обучение моделей и&nbsp;зачем делает ставку на&nbsp;биологию.
+        </p>
+      </section>
+
+      <!-- ВИЗУАЛЬНЫЙ ЯРУС: чистый кадр на 2 колонки + живая цитата и единая справка в 3-й -->
+      <section class="grid-3 media-band">
+        <figure class="yt-frame">
+          <a href="https://www.youtube.com/watch?v=owfR2IAV-dk" target="_blank" rel="noopener">
+            <img src="./assets/yt-dario-amodei-time.jpg" alt="Дарио Амодеи">
+          </a>
+        </figure>
+
+        <aside class="hero-side">
+          <blockquote class="lead-quote">
+            <span class="qmark">«</span>
+            <p>Я&nbsp;не&nbsp;считаю, что вероятности&nbsp;— правильный способ об&nbsp;этом думать. Наша задача&nbsp;— на&nbsp;каждом шаге убеждаться, что именно этот шаг имеет почти нулевой шанс катастрофы».</p>
+          </blockquote>
+
+          <div class="video-card">
+            <div class="who">Дарио Амодеи, CEO Anthropic</div>
+            <div class="where">Интервью TIME «Person of the Year 2026» (10&nbsp;дек., 56&nbsp;мин) и&nbsp;CBS <i>60&nbsp;Minutes</i> (13&nbsp;дек.)</div>
+            <a href="https://www.youtube.com/watch?v=owfR2IAV-dk" target="_blank" rel="noopener">youtube.com/watch?v=owfR2IAV-dk</a>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ТЕКСТОВЫЙ ЯРУС: 3 строгие журнальные колонки -->
+      <section class="grid-3 body-band">
+        <div class="col body-text">
+          <h2 class="subhead first">Криптография и&nbsp;АНБ</h2>
+          <p>
+            Один из&nbsp;самых обсуждаемых эпизодов <i>60&nbsp;Minutes</i>&nbsp;— рассказ о&nbsp;том, как закрытые модели нашли уязвимости в&nbsp;классическом шифровании. Амодеи подчёркивает: ИИ не&nbsp;«сломал» математику, а&nbsp;увидел бреши, которые существовали в&nbsp;ней всегда.
+          </p>
+          <p>
+            «То, что десятилетиями считалось математическим фактом, оказалось с&nbsp;логическими дырами»,&nbsp;— говорит он. После сентябрьских находок Anthropic обратилась в&nbsp;АНБ (об&nbsp;этом Амодеи рассказал в&nbsp;расширенной версии эфира) и&nbsp;настаивала на&nbsp;ускоренном переходе на&nbsp;постквантовые шифры. В&nbsp;совместном заявлении Anthropic и&nbsp;OpenAI уточнили, что стандарты NIST не&nbsp;затронуты и&nbsp;немедленной угрозы нет; китайские модели, по&nbsp;оценке Амодеи, воспроизведут такие техники за&nbsp;6–12&nbsp;месяцев.
+          </p>
+        </div>
+
+        <div class="col body-text">
+          <h2 class="subhead first">«Снежный ком» моделей</h2>
+          <p>
+            На&nbsp;вопрос о&nbsp;самоулучшении ИИ в&nbsp;<i>60&nbsp;Minutes</i> Амодеи описал динамику внутри компании: «Два года назад ускорение было около 5&nbsp;%, год назад&nbsp;— 10&nbsp;%, полгода назад&nbsp;— уже 20–30&nbsp;%. Это катится как снежный ком: чем быстрее система сегодня, тем быстрее она строит следующую».
+          </p>
+
+          <h2 class="subhead">Ставка на&nbsp;биологию</h2>
+          <p>
+            В&nbsp;противовес тревожным сценариям главным призом он&nbsp;называет медицину и&nbsp;геномику: по&nbsp;его словам, модели Anthropic уже нашли потенциально новые механизмы редактирования и&nbsp;починки генов.
+          </p>
+          <p>
+            «Из&nbsp;одного только чтения генома уже идёт целый поток открытий»,&nbsp;— говорит он. 17&nbsp;декабря, через четыре дня после эфира, Anthropic открыла каталог <i>Claude Conjectures</i> из&nbsp;270&nbsp;гипотез и&nbsp;выделила до&nbsp;$100&nbsp;млн грантов на&nbsp;их проверку.
+          </p>
+        </div>
+
+        <div class="col body-text">
+          <h2 class="subhead first">О&nbsp;риске катастрофы</h2>
+          <p>
+            Ведущий Росс Доутат напомнил оценку исследователя Anthropic Эвана Хабингера, допускавшего выше 10&nbsp;% риска катастрофы в&nbsp;ближайшие десять лет. Амодеи назвал реальный риск «гораздо ниже» и&nbsp;отверг привычку мерить будущее абстрактными процентами.
+          </p>
+
+          <aside class="counter-box">
+            <div class="counter-title">Что возразили на&nbsp;этой неделе</div>
+            <div class="counter-item">
+              <strong>Иск четырёх штатов.</strong> В&nbsp;иске против ряда ИИ-компаний приведены утверждения бывших сотрудников Anthropic и&nbsp;OpenAI о&nbsp;смягчении стандартов безопасности; Anthropic с&nbsp;иском не&nbsp;согласна.
+            </div>
+            <div class="counter-item">
+              <strong>Спор об&nbsp;открытых весах.</strong> На&nbsp;Hacker News обсуждают законопроект TRACE Act с&nbsp;KYC для open-weight; критики связывают его с&nbsp;донорами Anthropic, подтверждённой поддержки компанией нет.
+            </div>
+            <div class="counter-item">
+              <strong>Заочный спор с&nbsp;Гейтсом.</strong> В&nbsp;<i>The Economist</i> Билл Гейтс назвал Амодеи искренним, но&nbsp;отверг идею «морального статуса» ИИ и&nbsp;вежливости к&nbsp;моделям.
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <footer class="running-foot">
+      <a class="channel-link" href="https://t.me/greenrus_ai">JOURNAL.md · t.me/greenrus_ai</a>
+      <span class="folio">09</span>
+    </footer>
+  </div>
+</section>
+    </main>
+  </div>
+
+  <button class="mobile-toc-pill" id="mobile-toc-pill" type="button" aria-label="Открыть оглавление">
+    <span class="pill-num" id="pill-num">01 / 09</span>
+    <span class="pill-label" id="pill-label">Обложка</span>
+    <span>▴</span>
+  </button>
+
+  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Оглавление выпуска">
+    <div class="drawer-head">
+      <a href="../../">← Все выпуски</a>
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <ul class="drawer-list">
+      <li><a href="#p-01" data-target="p-01"><span class="toc-num">01</span><span>Обложка · Лицензия без Anthropic</span></a></li><li><a href="#p-02" data-target="p-02"><span class="toc-num">02</span><span>Новости · Индустрия и скандалы</span></a></li><li><a href="#p-03" data-target="p-03"><span class="toc-num">03</span><span>Новости · Рынок, наука и код</span></a></li><li><a href="#p-04" data-target="p-04"><span class="toc-num">04</span><span>Разбор · Как Сергей Брин взял под контроль ИИ в Google</span></a></li><li><a href="#p-05" data-target="p-05"><span class="toc-num">05</span><span>Релизы · Главные релизы недели</span></a></li><li><a href="#p-06" data-target="p-06"><span class="toc-num">06</span><span>Модели · Неделя быстрых моделей: Gemini 4 Helium против открытых весов</span></a></li><li><a href="#p-07" data-target="p-07"><span class="toc-num">07</span><span>Разбор · Зачем Anthropic создала Rattle и где обрывается его верификация</span></a></li><li><a href="#p-08" data-target="p-08"><span class="toc-num">08</span><span>Безопасность · Атаки на агентов и кибермодели</span></a></li><li><a href="#p-09" data-target="p-09"><span class="toc-num">09</span><span>Интервью · Дарио Амодеи: «Наша криптография никогда не была такой надёжной, как мы думали»</span></a></li>
+    </ul>
+  </nav>
+
+  <script>
+(() => {
+  const sheets = Array.from(document.querySelectorAll('.sheet[data-folio]'));
+  const sideLinks = new Map();
+  const drawerLinks = new Map();
+
+  document.querySelectorAll('.toc-list a[data-target]').forEach(a => sideLinks.set(a.dataset.target, a));
+  document.querySelectorAll('.drawer-list a[data-target]').forEach(a => drawerLinks.set(a.dataset.target, a));
+
+  const pillNum = document.getElementById('pill-num');
+  const pillLabel = document.getElementById('pill-label');
+  const total = sheets.length;
+
+  function setActive(id) {
+    sideLinks.forEach((a, k) => a.classList.toggle('active', k === id));
+    drawerLinks.forEach((a, k) => a.classList.toggle('active', k === id));
+    const el = document.getElementById(id);
+    if (el && pillNum && pillLabel) {
+      pillNum.textContent = el.dataset.folio + ' / ' + String(total).padStart(2, '0');
+      pillLabel.textContent = el.dataset.label;
+    }
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    const visible = entries
+      .filter(e => e.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+    if (visible.length > 0) {
+      setActive(visible[0].target.id);
+    }
+  }, { rootMargin: '-15% 0px -55% 0px', threshold: [0, 0.1, 0.25, 0.5] });
+
+  sheets.forEach(s => io.observe(s));
+  if (sheets[0]) setActive(sheets[0].id);
+
+  // Мобильный drawer оглавления
+  const pill = document.getElementById('mobile-toc-pill');
+  const backdrop = document.getElementById('mobile-drawer-backdrop');
+  const drawer = document.getElementById('mobile-drawer');
+  const closeBtn = document.getElementById('drawer-close');
+
+  function toggleDrawer(open) {
+    backdrop.classList.toggle('open', open);
+    drawer.classList.toggle('open', open);
+  }
+
+  if (pill) pill.addEventListener('click', () => toggleDrawer(true));
+  if (backdrop) backdrop.addEventListener('click', () => toggleDrawer(false));
+  if (closeBtn) closeBtn.addEventListener('click', () => toggleDrawer(false));
+  drawerLinks.forEach(a => a.addEventListener('click', () => toggleDrawer(false)));
+})();
+
+  </script>
+</body>
+</html>
