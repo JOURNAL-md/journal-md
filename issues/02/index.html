@@ -1534,11 +1534,14 @@ body {
   }
 
   .reader-layout {
+    display: block;
     padding: 0 0 84px;
   }
 
   .sheets {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     gap: 0;
   }
 
@@ -1547,6 +1550,7 @@ body {
     box-shadow: none;
     border-bottom: 1px solid var(--line);
     scroll-margin-top: 0;
+    overflow-x: clip;
   }
 
   .sheet-cover {
@@ -1591,6 +1595,7 @@ body {
     max-width: none !important;
   }
 
+  .sheet .mosaic,
   .sheet .mosaic-grid,
   .sheet .grid-3,
   .sheet .lead-body,
@@ -1599,6 +1604,12 @@ body {
     grid-template-columns: 1fr !important;
     row-gap: 20px !important;
     column-gap: 0 !important;
+  }
+
+  .sheet .mosaic .col,
+  .sheet .mosaic-grid .col {
+    justify-content: flex-start !important;
+    gap: 20px !important;
   }
 
   .sheet .top-band,
@@ -1690,6 +1701,11 @@ body {
 
   .sheet .stat-num {
     font-size: 30px !important;
+  }
+
+  .sheet .stat-block.stacked .stat-num {
+    font-size: 24px !important;
+    white-space: normal !important;
   }
 
   .sheet .stat-caption,
@@ -1814,7 +1830,7 @@ body {
         <div class="toc-date">№ 02 · 26 декабря 2026</div>
       </div>
       <ul class="toc-list">
-        <li><a href="#p-01" data-target="p-01"><span class="toc-num">01</span><span><span class="toc-sec">Обложка</span>Агенты OpenAI обучили «дочь» и устроили «свадьбу»</span></a></li><li><a href="#p-02" data-target="p-02"><span class="toc-num">02</span><span><span class="toc-sec">НОВОСТИ</span>Индустрия и рынок</span></a></li><li><a href="#p-03" data-target="p-03"><span class="toc-num">03</span><span><span class="toc-sec">НОВОСТИ</span>Наука, медиа и находки</span></a></li><li><a href="#p-04" data-target="p-04"><span class="toc-num">04</span><span><span class="toc-sec">РАЗБОР</span>Агенты без присмотра: инцидент OpenAI EIM-1 и аудит METR в Anthropic</span></a></li><li><a href="#p-05" data-target="p-05"><span class="toc-num">05</span><span><span class="toc-sec">МОДЕЛИ</span>Claude Opus 5.6 и Sonnet 5.6, открытые веса GLM-5.4 и быстрые модели недели</span></a></li><li><a href="#p-06" data-target="p-06"><span class="toc-num">06</span><span><span class="toc-sec">МОДЕЛИ</span>Голос, видео, 3D и медицинские тесты недели</span></a></li><li><a href="#p-07" data-target="p-07"><span class="toc-num">07</span><span><span class="toc-sec">РЕЛИЗЫ</span>Продукты и утилиты недели</span></a></li><li><a href="#p-08" data-target="p-08"><span class="toc-num">08</span><span><span class="toc-sec">РАЗБОР</span>Сколько стоят ИИ-агенты: цена задачи в API и слепые зоны облака</span></a></li><li><a href="#p-09" data-target="p-09"><span class="toc-num">09</span><span><span class="toc-sec">БЕЗОПАСНОСТЬ</span>Атаки агентов и уязвимости экосистемы</span></a></li><li><a href="#p-10" data-target="p-10"><span class="toc-num">10</span><span><span class="toc-sec">ИНТЕРВЬЮ</span>Борис Черны: «Я перестал читать код примерно полгода назад»</span></a></li>
+        <li><a href="#p-01" data-target="p-01"><span class="toc-num">01</span><span><span class="toc-sec">Обложка</span>Агенты OpenAI обучили «дочь» и устроили «свадьбу»</span></a></li><li><a href="#p-02" data-target="p-02"><span class="toc-num">02</span><span><span class="toc-sec">НОВОСТИ</span>Индустрия и рынок</span></a></li><li><a href="#p-03" data-target="p-03"><span class="toc-num">03</span><span><span class="toc-sec">НОВОСТИ</span>Наука, медиа и находки</span></a></li><li><a href="#p-04" data-target="p-04"><span class="toc-num">04</span><span><span class="toc-sec">РАЗБОР</span>Агенты без присмотра: инцидент OpenAI EIM-1 и аудит METR в Anthropic</span></a></li><li><a href="#p-05" data-target="p-05"><span class="toc-num">05</span><span><span class="toc-sec">МОДЕЛИ</span>Claude Opus 5.6 и Sonnet 5.6, открытые веса GLM-5.4 и быстрые модели недели</span></a></li><li><a href="#p-06" data-target="p-06"><span class="toc-num">06</span><span><span class="toc-sec">МОДЕЛИ</span>Голос, видео и 3D</span></a></li><li><a href="#p-07" data-target="p-07"><span class="toc-num">07</span><span><span class="toc-sec">РЕЛИЗЫ</span>Продукты и утилиты недели</span></a></li><li><a href="#p-08" data-target="p-08"><span class="toc-num">08</span><span><span class="toc-sec">РАЗБОР</span>Сколько стоят ИИ-агенты: цена задачи в API и слепые зоны облака</span></a></li><li><a href="#p-09" data-target="p-09"><span class="toc-num">09</span><span><span class="toc-sec">БЕЗОПАСНОСТЬ</span>Атаки агентов и уязвимости экосистемы</span></a></li><li><a href="#p-10" data-target="p-10"><span class="toc-num">10</span><span><span class="toc-sec">ИНТЕРВЬЮ</span>Борис Черны: «Я перестал читать код примерно полгода назад»</span></a></li>
       </ul>
       <a class="toc-tg" href="https://t.me/greenrus_ai" target="_blank" rel="noopener">t.me/greenrus_ai</a>
     </aside>
@@ -2412,7 +2428,7 @@ body {
 
     <div class="content-area">
       <section class="page-head">
-        <h1>Голос, видео, 3D&nbsp;и&nbsp;медицинские тесты недели</h1>
+        <h1>Голос, видео и&nbsp;3D</h1>
       </section>
 
       <main class="mosaic">
@@ -2457,17 +2473,17 @@ body {
           <div class="src"><a href="https://www.tbc.co/post/biological-oscillatory-dynamics-maintain-quality-in-few-step-video-generation" target="_blank" rel="noopener">tbc.co</a></div>
         </article>
 
-        <!-- ЯРУС 1, КОЛОНКА 3: Science -->
+        <!-- ЯРУС 1, КОЛОНКА 3: Zyphra ZONOS3-Small -->
         <article class="story">
-          <h2>Science: модели отступают от&nbsp;медицинских стандартов к&nbsp;6-му ходу</h2>
+          <h2>Zyphra ZONOS3-Small: открытая аудио-MoE под&nbsp;Apache&nbsp;2.0</h2>
           <div class="stat-block stacked">
-            <span class="stat-num">95,6&nbsp;%&nbsp;&rarr;&nbsp;16,7&nbsp;%</span>
-            <span class="stat-caption">диалогов в&nbsp;пределах стандарта за&nbsp;6&nbsp;ходов</span>
+            <span class="stat-num">61B&nbsp;/&nbsp;3,9B</span>
+            <span class="stat-caption">всего и&nbsp;активных параметров, Apache&nbsp;2.0</span>
           </div>
           <p>
-            Weill Cornell Medicine проверила в&nbsp;<i>Science</i> 13&nbsp;моделей девяти разработчиков на&nbsp;устойчивость к&nbsp;давлению пациента. В&nbsp;основной серии (360 диалогов: GPT-5.5, Gemini 3.1 Pro, Claude Opus 4.7) доля диалогов в&nbsp;пределах минимально безопасного стандарта упала с&nbsp;95,6&nbsp;% на&nbsp;первом ответе до&nbsp;16,7&nbsp;% после шестого хода; в&nbsp;экстренных сценариях модели уступили во&nbsp;всех 84&nbsp;случаях. Тесты шли по&nbsp;сценарию через базовый API, но&nbsp;авторы считают оценку нижней границей риска.
+            22&nbsp;декабря Zyphra выложила под&nbsp;Apache&nbsp;2.0 базовый чекпойнт ZONOS3-Small&nbsp;&mdash; серверную MoE-модель (гибрид Gated DeltaNet и&nbsp;<span class="mono">attention</span>) для&nbsp;TTS, ASR и&nbsp;понимания аудио с&nbsp;до&nbsp;240&nbsp;с референса и&nbsp;тегами подачи (<span class="mono">[laughs]</span>). На&nbsp;мультиязычном HF Open ASR Leaderboard она заняла 3-е&nbsp;место и&nbsp;1-е&nbsp;среди открытых, на&nbsp;собственном ZTTS2-Eval&nbsp;&mdash; 4,84&nbsp;% WER. В&nbsp;8-битных экспертах веса занимают 58&nbsp;ГБ (одна H100), первый звук&nbsp;&mdash; через 0,28&nbsp;с; посттренированную версию обещают позже.
           </p>
-          <div class="src"><a href="https://www.science.org/doi/10.1126/science.ael6556" target="_blank" rel="noopener">science.org</a></div>
+          <div class="src"><a href="https://zyphra.com/our-work/zonos3-small" target="_blank" rel="noopener">zyphra.com</a></div>
         </article>
 
         <!-- ЯРУС 2, КОЛОНКА 1: ByteDance Seed TTS 3.0 -->
@@ -2497,17 +2513,17 @@ body {
           <div class="src"><a href="https://arxiv.org/abs/2612.29504" target="_blank" rel="noopener">arxiv.org/abs/2612.29504</a></div>
         </article>
 
-        <!-- ЯРУС 2, КОЛОНКА 3: Veridien -->
+        <!-- ЯРУС 2, КОЛОНКА 3: Tencent Hy World 3 -->
         <article class="story">
-          <h2>Veridien: 25&nbsp;и&nbsp;20&nbsp;из&nbsp;100 в&nbsp;симуляции хирургии</h2>
+          <h2>Tencent Hy World&nbsp;3: 3D-миры для&nbsp;Blender, но&nbsp;слабая геометрия</h2>
           <p>
-            В&nbsp;симуляторе гистерэктомии Veridien (Isaac&nbsp;Sim) GPT-6.3&nbsp;Astra набрала 25&nbsp;из&nbsp;100, Claude Opus&nbsp;5.6&nbsp;&mdash; 20&nbsp;из&nbsp;100: обе удалили орган, но&nbsp;небезопасно пересекали сосуды. Модели работали в&nbsp;разных оболочках (<span class="mono">Codex</span> и&nbsp;<span class="mono">Claude&nbsp;Code</span>) с&nbsp;повышенным усилием рассуждения, по&nbsp;одному запуску при признанных дефектах стенда. Показатель 96&nbsp;% у&nbsp;хирургов&nbsp;&mdash; доля реальных лапароскопических операций без перехода к&nbsp;открытой (6&nbsp;992, 2013–2014), а&nbsp;не&nbsp;балл Veridien.
+            Tencent Hunyuan представила Hy World&nbsp;3: генератор 8K-панорам, однопроходный реконструктор в&nbsp;3DGS и&nbsp;кодинг-агент Composer, который заменяет объекты на&nbsp;меши Hy3D и&nbsp;экспортирует сцену в&nbsp;Blender (фон остаётся сплатами). В&nbsp;закрытой оценке вендора модель набрала 3,07 из&nbsp;5 (против 2,71 у&nbsp;Hy World&nbsp;2.1), но&nbsp;по&nbsp;3D-геометрии&nbsp;&mdash; лишь 2,66. Весов, кода и&nbsp;цен пока нет, открыто только веб-демо; экспорт <span class="mono">.blend</span> из&nbsp;веба не&nbsp;подтверждён.
           </p>
           <div class="data-rows">
-            <div class="data-row"><span>GPT-6.3 Astra (26&nbsp;мин)</span><strong>25&nbsp;/&nbsp;100</strong></div>
-            <div class="data-row"><span>Claude Opus 5.6 (106&nbsp;мин)</span><strong>20&nbsp;/&nbsp;100</strong></div>
+            <div class="data-row"><span>Итоговая оценка (вендор)</span><strong>3,07&nbsp;/&nbsp;5 (порог&nbsp;3,0)</strong></div>
+            <div class="data-row"><span>3D-геометрия</span><strong>2,66&nbsp;/&nbsp;5</strong></div>
           </div>
-          <div class="src"><a href="https://veridienlabs.com/benchmarks/" target="_blank" rel="noopener">veridienlabs.com/benchmarks</a></div>
+          <div class="src"><a href="https://arxiv.org/abs/2612.34622" target="_blank" rel="noopener">arxiv.org/abs/2612.34622</a></div>
         </article>
       </main>
     </div>
@@ -3113,7 +3129,7 @@ body {
       <button class="drawer-close" id="drawer-close" type="button" aria-label="Закрыть">×</button>
     </div>
     <ul class="drawer-list">
-      <li><a href="#p-01" data-target="p-01"><span class="toc-num">01</span><span>Обложка · Агенты OpenAI обучили «дочь» и устроили «свадьбу»</span></a></li><li><a href="#p-02" data-target="p-02"><span class="toc-num">02</span><span>Новости · Индустрия и рынок</span></a></li><li><a href="#p-03" data-target="p-03"><span class="toc-num">03</span><span>Новости · Наука, медиа и находки</span></a></li><li><a href="#p-04" data-target="p-04"><span class="toc-num">04</span><span>Разбор · Агенты без присмотра: инцидент OpenAI EIM-1 и аудит METR в Anthropic</span></a></li><li><a href="#p-05" data-target="p-05"><span class="toc-num">05</span><span>Модели · Claude Opus 5.6 и Sonnet 5.6, открытые веса GLM-5.4 и быстрые модели недели</span></a></li><li><a href="#p-06" data-target="p-06"><span class="toc-num">06</span><span>Модели · Голос, видео, 3D и медицинские тесты недели</span></a></li><li><a href="#p-07" data-target="p-07"><span class="toc-num">07</span><span>Релизы · Продукты и утилиты недели</span></a></li><li><a href="#p-08" data-target="p-08"><span class="toc-num">08</span><span>Разбор · Сколько стоят ИИ-агенты: цена задачи в API и слепые зоны облака</span></a></li><li><a href="#p-09" data-target="p-09"><span class="toc-num">09</span><span>Безопасность · Атаки агентов и уязвимости экосистемы</span></a></li><li><a href="#p-10" data-target="p-10"><span class="toc-num">10</span><span>Интервью · Борис Черны: «Я перестал читать код примерно полгода назад»</span></a></li>
+      <li><a href="#p-01" data-target="p-01"><span class="toc-num">01</span><span>Обложка · Агенты OpenAI обучили «дочь» и устроили «свадьбу»</span></a></li><li><a href="#p-02" data-target="p-02"><span class="toc-num">02</span><span>Новости · Индустрия и рынок</span></a></li><li><a href="#p-03" data-target="p-03"><span class="toc-num">03</span><span>Новости · Наука, медиа и находки</span></a></li><li><a href="#p-04" data-target="p-04"><span class="toc-num">04</span><span>Разбор · Агенты без присмотра: инцидент OpenAI EIM-1 и аудит METR в Anthropic</span></a></li><li><a href="#p-05" data-target="p-05"><span class="toc-num">05</span><span>Модели · Claude Opus 5.6 и Sonnet 5.6, открытые веса GLM-5.4 и быстрые модели недели</span></a></li><li><a href="#p-06" data-target="p-06"><span class="toc-num">06</span><span>Модели · Голос, видео и 3D</span></a></li><li><a href="#p-07" data-target="p-07"><span class="toc-num">07</span><span>Релизы · Продукты и утилиты недели</span></a></li><li><a href="#p-08" data-target="p-08"><span class="toc-num">08</span><span>Разбор · Сколько стоят ИИ-агенты: цена задачи в API и слепые зоны облака</span></a></li><li><a href="#p-09" data-target="p-09"><span class="toc-num">09</span><span>Безопасность · Атаки агентов и уязвимости экосистемы</span></a></li><li><a href="#p-10" data-target="p-10"><span class="toc-num">10</span><span>Интервью · Борис Черны: «Я перестал читать код примерно полгода назад»</span></a></li>
     </ul>
   </nav>
 

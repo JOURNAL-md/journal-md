@@ -1417,11 +1417,14 @@ body {
   }
 
   .reader-layout {
+    display: block;
     padding: 0 0 84px;
   }
 
   .sheets {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     gap: 0;
   }
 
@@ -1430,6 +1433,7 @@ body {
     box-shadow: none;
     border-bottom: 1px solid var(--line);
     scroll-margin-top: 0;
+    overflow-x: clip;
   }
 
   .sheet-cover {
@@ -1474,6 +1478,7 @@ body {
     max-width: none !important;
   }
 
+  .sheet .mosaic,
   .sheet .mosaic-grid,
   .sheet .grid-3,
   .sheet .lead-body,
@@ -1482,6 +1487,12 @@ body {
     grid-template-columns: 1fr !important;
     row-gap: 20px !important;
     column-gap: 0 !important;
+  }
+
+  .sheet .mosaic .col,
+  .sheet .mosaic-grid .col {
+    justify-content: flex-start !important;
+    gap: 20px !important;
   }
 
   .sheet .top-band,
@@ -1573,6 +1584,11 @@ body {
 
   .sheet .stat-num {
     font-size: 30px !important;
+  }
+
+  .sheet .stat-block.stacked .stat-num {
+    font-size: 24px !important;
+    white-space: normal !important;
   }
 
   .sheet .stat-caption,
